@@ -1,0 +1,13 @@
+{
+  "name": "m4nz4-bio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bio link page + TemanQRIS manual QRIS payment, deployed on Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "version": "2.1.0",
+  "profil": {
+    "name": "M4NZ4",
+    "handle": "@its_manzadev <tiktok",
+    "bio": "Builder · Developer · Payment Gateway Integrator. Semua api/project ada di sini.",
+    "photo": "idb:i1796035962196hxq5",
+    "initials": "M⚒️"
+  },
+  "banner": {
+    "title": "M4NZ4 - PROJECT - BIOKU",
+    "tagline": "// builder · developer · creator · apidev",
+    "photo": "",
+    "gradient": "linear-gradient(135deg,#2d2d2d,#000)",
+    "customGradient": ""
+  },
+  "links": [
+    {
+      "id": 2,
+      "label": "Instagram",
+      "url": "https://www.instagram.com/komang_pradny?dmpr=MTM3bTk1emVsMnJ6YQ==",
+      "icon": "📸",
+      "color": "#e1306c",
+      "textColor": "#ffffff",
+      "group": "",
+      "span": 12,
+      "h": 0,
+      "fs": 0,
+      "img": "idb:i179603780512261w4",
+      "imgMode": "thumb"
+    },
+    {
+      "id": 3,
+      "label": "Telegram",
+      "url": "t.me/MANZADEVVIP",
+      "icon": "✈️",
+      "color": "#2ca5e0",
+      "textColor": "#ffffff",
+      "group": "",
+      "span": 12,
+      "h": 0,
+      "fs": 0,
+      "img": "idb:i1796037728354dwtx",
+      "imgMode": "thumb"
+    },
+    {
+      "id": 1,
+      "label": "GitHub",
+      "url": "https://github.com/manzaDevloper2",
+      "icon": "🐙",
+      "color": "#696969",
+      "textColor": "#ffffff",
+      "group": "",
+      "span": 12,
+      "h": 0,
+      "fs": 0,
+      "img": "idb:i17960379246656hv2",
+      "imgMode": "thumb"
+    }
+  ],
+  "projects": [],
+  "payment": {
+    "title": "QRIS · TemanQRIS.com",
+    "desc": "Bayar via QRIS, mulai dari Rp1. Tekan \"Sudah Bayar\" setelah transfer.",
+    "methods": "GoPay, OVO, Dana, BCA, BNI, BRI, Mandiri, QRIS, Dan Lain-Lain",
+    "payBtns": [
+      {
+        "id": 1,
+        "emoji": "☕",
+        "title": "Beliin Bos Kopi",
+        "desc": "Traktir segelas kopi",
+        "amount": 10000,
+        "type": "donasi",
+        "min": 1,
+        "max": 100000000
+      },
+      {
+        "id": 2,
+        "emoji": "💰",
+        "title": "Bayar Produk",
+        "desc": "Bayar produk / jasa",
+        "amount": 0,
+        "type": "produk",
+        "min": 1,
+        "max": 100000000
+      }
+    ]
+  },
+  "tema": {
+    "bg": "#ffffff",
+    "bg2": "#f5f5f5",
+    "tx": "#000000",
+    "tx2": "#444444",
+    "bd": "#000000",
+    "btnBg": "#000000",
+    "btnTx": "#ffffff",
+    "card": "#ffffff",
+    "ac": "#ff3b3b"
+  },
+  "layout": {
+    "mainW": 560,
+    "px": 12,
+    "banH": 110,
+    "photoSz": 85,
+    "sh": 3,
+    "gap": 8,
+    "radius": 0
+  },
+  "sections": {
+    "links": true,
+    "payment": true,
+    "projects": false
+  },
+  "footer": "© 2026 M4NZ4. Built with Claude Ai"
+}

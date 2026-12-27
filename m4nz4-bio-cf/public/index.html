@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M4NZ4 - PROJECT - BIOKU</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══ VARS ═══ */
+:root{
+  --bg:#fff;--bg2:#f5f5f5;--bg3:#ececec;
+  --tx:#000;--tx2:#444;--tx3:#888;
+  --bd:#000;--bd2:#ccc;
+  --ac:#ff3b3b;--ac2:#0066ff;
+  --sh:3px 3px 0 var(--bd);--sh2:2px 2px 0 var(--bd);--sh3:5px 5px 0 var(--bd);
+  --btn-bg:#000;--btn-tx:#fff;
+  --card:#fff;
+  --gap:8px;--radius:0px;
+  --ff:'Space Grotesk',sans-serif;
+  --ffm:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;}
+body{font-family:var(--ff);background:var(--bg);color:var(--tx);min-height:100vh;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  transition:background .25s,color .25s;overflow-x:hidden;max-width:100%;}
+
+/* ═══ HEADER ═══ */
+#hdr{
+  background:var(--bg);border-bottom:3px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;position:sticky;top:0;z-index:200;
+  box-shadow:0 3px 0 var(--bd);
+}
+#site-title{font-family:var(--ffm);font-size:11px;font-weight:600;
+  letter-spacing:.06em;color:var(--tx);text-decoration:none;}
+#ver-badge{
+  font-family:var(--ffm);font-size:9px;font-weight:600;
+  background:var(--tx);color:var(--bg);padding:2px 7px;
+  border:2px solid var(--bd);cursor:pointer;user-select:none;
+  transition:transform .1s;
+}
+#ver-badge:active{transform:scale(.95);}
+
+/* ═══ BANNER ═══ */
+#banner{
+  width:100%;position:relative;overflow:hidden;
+  border-bottom:3px solid var(--bd);
+  min-height:var(--banner-h,170px);
+  display:flex;align-items:center;justify-content:center;
+}
+#banner-bg{position:absolute;inset:0;background:linear-gradient(135deg,#000,#333);
+  background-size:cover;background-position:center;transition:all .4s;}
+#banner-ov{position:absolute;inset:0;background:rgba(0,0,0,.3);}
+#banner-cnt{position:relative;z-index:2;text-align:center;padding:22px 18px;}
+#banner-h1{font-family:var(--ffm);font-size:clamp(14px,4.2vw,26px);font-weight:600;
+  color:#fff;text-shadow:3px 3px 0 #000;letter-spacing:.07em;line-height:1.25;margin-bottom:5px;}
+#banner-sub{font-family:var(--ffm);font-size:11px;color:rgba(255,255,255,.85);letter-spacing:.05em;}
+
+/* ═══ MAIN ═══ */
+#main{max-width:var(--main-w,560px);margin:0 auto;padding:18px var(--main-px,12px) 46px;}
+
+/* ═══ PROFILE ═══ */
+#prof{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;
+  padding:14px;border:3px solid var(--bd);background:var(--card);box-shadow:var(--sh);border-radius:var(--radius);}
+#prof-photo{
+  width:var(--photo-sz,72px);height:var(--photo-sz,72px);
+  border:3px solid var(--bd);flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#000,#555);
+  font-family:var(--ffm);font-size:26px;font-weight:600;color:#fff;
+  position:relative;cursor:pointer;border-radius:var(--radius);
+}
+#prof-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;}
+#prof-photo .edit-ov{
+  position:absolute;inset:0;background:rgba(0,0,0,.55);
+  display:none;align-items:center;justify-content:center;
+  font-size:19px;color:#fff;cursor:pointer;
+}
+#prof-photo:hover .edit-ov{display:flex;}
+#prof-info{flex:1;min-width:0;}
+#prof-name{font-size:18px;font-weight:700;margin-bottom:3px;word-break:break-word;}
+#prof-handle{font-family:var(--ffm);font-size:10.5px;color:var(--tx2);margin-bottom:7px;}
+#prof-bio{font-size:12.5px;line-height:1.55;color:var(--tx2);white-space:pre-wrap;word-break:break-word;}
+
+/* ═══ SECTION LABEL ═══ */
+.slabel{
+  font-family:var(--ffm);font-size:9px;font-weight:600;letter-spacing:.1em;
+  background:var(--tx);color:var(--bg);padding:2px 9px;
+  display:inline-block;margin-bottom:11px;border:2px solid var(--bd);
+}
+
+/* ═══ LINKS ═══ */
+#links-sec{margin-bottom:24px;}
+#links-list{display:flex;flex-direction:column;gap:var(--gap);}
+.lbtn{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  text-decoration:none;border:3px solid var(--bd);box-shadow:var(--sh);
+  font-weight:600;font-size:12.5px;transition:transform .1s,box-shadow .1s;cursor:pointer;
+  word-break:break-word;border-radius:var(--radius);
+}
+.lbtn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3);}
+.lbtn:active{transform:translate(2px,2px);box-shadow:var(--sh2);}
+.lbtn .li{font-size:15px;flex-shrink:0;}
+.lbtn .lt{flex:1;}
+.lbtn .la{opacity:.7;flex-shrink:0;}
+
+/* ═══ PAYMENT ═══ */
+#pay-sec{margin-bottom:24px;}
+.pay-card{border:3px solid var(--bd);background:var(--card);box-shadow:var(--sh);overflow:hidden;border-radius:var(--radius);}
+.pay-hdr{background:var(--tx);color:var(--bg);padding:9px 14px;
+  display:flex;align-items:center;gap:8px;font-family:var(--ffm);font-size:11px;font-weight:600;}
+.pay-body{padding:14px;}
+.pay-desc-txt{font-size:11.5px;color:var(--tx2);margin-bottom:12px;line-height:1.5;}
+.methods-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px;}
+.mbadge{font-family:var(--ffm);font-size:8.5px;font-weight:600;padding:3px 7px;
+  border:2px solid var(--bd);background:var(--bg2);letter-spacing:.04em;}
+/* payment buttons - Telegram style compact */
+.pay-btns{display:flex;flex-direction:column;gap:var(--gap);}
+.pay-btn-item{
+  display:flex;align-items:center;justify-content:space-between;
+  border:3px solid var(--bd);box-shadow:var(--sh2);overflow:hidden;
+  background:var(--card);cursor:pointer;border-radius:var(--radius);
+  transition:transform .1s,box-shadow .1s;
+}
+.pay-btn-item:hover{transform:translate(-1px,-1px);box-shadow:var(--sh);}
+.pay-btn-left{display:flex;align-items:center;gap:9px;padding:9px 12px;flex:1;}
+.pay-btn-emoji{font-size:17px;}
+.pay-btn-info .pay-btn-title{font-size:12.5px;font-weight:700;margin-bottom:1px;}
+.pay-btn-info .pay-btn-sub{font-size:10.5px;color:var(--tx2);font-family:var(--ffm);}
+.pay-btn-action{
+  padding:9px 12px;background:var(--btn-bg);color:var(--btn-tx);
+  font-family:var(--ffm);font-size:10.5px;font-weight:600;
+  border-left:3px solid var(--bd);white-space:nowrap;letter-spacing:.04em;
+  display:flex;align-items:center;
+}
+
+/* payment modal (deliberately NOT wide — compact Telegram-style dialog) */
+#pay-modal-ov{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);
+  z-index:500;align-items:center;justify-content:center;padding:16px;
+}
+#pay-modal{
+  background:var(--bg);border:4px solid var(--bd);box-shadow:var(--sh3);
+  max-width:360px;width:100%;max-height:90vh;overflow-y:auto;
+  position:relative;border-radius:var(--radius);
+}
+#pay-modal-top{
+  background:var(--tx);color:var(--bg);padding:11px 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--ffm);font-size:11px;font-weight:600;letter-spacing:.04em;
+}
+#pay-modal-close{
+  background:var(--ac);color:#fff;border:2px solid #fff;
+  padding:3px 9px;font-family:var(--ffm);font-weight:600;cursor:pointer;font-size:11px;
+}
+#pay-modal-body{padding:15px;}
+.pay-input-grp{margin-bottom:11px;}
+.pay-input-grp label{display:block;font-family:var(--ffm);font-size:9.5px;font-weight:600;
+  letter-spacing:.06em;margin-bottom:4px;}
+.pay-input-grp input{
+  width:100%;padding:8px 11px;border:2px solid var(--bd);background:var(--bg);
+  font-family:var(--ff);font-size:13.5px;font-weight:600;color:var(--tx);outline:none;
+}
+.pay-input-grp input:focus{box-shadow:var(--sh2);}
+#btn-gen-qr{
+  width:100%;padding:11px;background:var(--btn-bg);color:var(--btn-tx);
+  border:2px solid var(--bd);font-family:var(--ffm);font-size:12.5px;font-weight:600;
+  cursor:pointer;box-shadow:var(--sh2);transition:transform .1s,box-shadow .1s;
+  letter-spacing:.05em;
+}
+#btn-gen-qr:hover{transform:translate(-1px,-1px);box-shadow:var(--sh);}
+#btn-gen-qr:active{transform:translate(1px,1px);}
+#qr-wrap{display:none;margin-top:13px;border-top:2px solid var(--bd);padding-top:13px;text-align:center;}
+#qr-wrap img{max-width:190px;border:3px solid var(--bd);box-shadow:var(--sh);margin:0 auto 9px;display:block;}
+#qr-amt{font-family:var(--ffm);font-size:17px;font-weight:600;margin-bottom:3px;}
+#qr-sub{font-size:10.5px;color:var(--tx2);margin-bottom:8px;}
+#qr-link{display:inline-block;font-family:var(--ffm);font-size:10.5px;color:var(--tx);
+  text-decoration:underline;word-break:break-all;margin-bottom:9px;}
+#pay-status-box{
+  margin-top:11px;padding:9px 11px;border:2px solid var(--bd);
+  font-family:var(--ffm);font-size:10.5px;text-align:left;display:none;
+}
+#pay-err{display:none;margin-top:9px;color:var(--ac);font-family:var(--ffm);font-size:10.5px;font-weight:600;}
+.loader{display:inline-block;width:13px;height:13px;border:2px solid currentColor;
+  border-top-color:transparent;animation:spin .6s linear infinite;vertical-align:middle;margin-right:5px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ═══ PROJECTS ═══ */
+#proj-sec{margin-bottom:24px;}
+#proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap);}
+.pcard{
+  border:3px solid var(--bd);background:var(--card);box-shadow:var(--sh);
+  overflow:hidden;display:flex;flex-direction:column;border-radius:var(--radius);
+  transition:transform .15s,box-shadow .15s;
+}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3);}
+.pthumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid var(--bd);display:block;}
+.pthumb-ph{
+  width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  font-size:28px;border-bottom:3px solid var(--bd);background:var(--bg2);
+}
+.pbody{padding:10px;flex:1;display:flex;flex-direction:column;}
+.ptype{font-family:var(--ffm);font-size:8.5px;font-weight:600;letter-spacing:.08em;
+  background:var(--tx);color:var(--bg);padding:2px 6px;display:inline-block;margin-bottom:6px;}
+.pname{font-size:13.5px;font-weight:700;margin-bottom:5px;word-break:break-word;}
+.pdesc{font-size:11.5px;color:var(--tx2);line-height:1.5;margin-bottom:9px;flex:1;}
+.plink{
+  display:inline-block;font-family:var(--ffm);font-size:9.5px;font-weight:600;
+  color:var(--tx);text-decoration:none;border:2px solid var(--bd);padding:3px 8px;
+  box-shadow:var(--sh2);transition:transform .1s;
+}
+.plink:hover{transform:translate(-1px,-1px);}
+
+/* ═══ FOOTER ═══ */
+#ftr{text-align:center;padding:13px;border-top:3px solid var(--bd);
+  font-family:var(--ffm);font-size:9px;color:var(--tx2);letter-spacing:.05em;background:var(--bg2);}
+
+/* ═══ ADMIN OVERLAY (full-screen workspace, deliberately roomier than the public page) ═══ */
+#adm-ov{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
+  z-index:1000;padding:0;height:100vh;height:100dvh;
+}
+#adm-panel{
+  background:var(--bg);border:0;box-shadow:none;
+  width:100%;max-width:100vw;height:100%;margin:0;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+}
+@media(min-width:900px){
+  #adm-ov{padding:16px;}
+  #adm-panel{width:100%;max-width:1280px;height:94vh;height:94dvh;margin:0 auto;border:4px solid var(--bd);
+    box-shadow:8px 8px 0 var(--bd);border-radius:2px;}
+}
+#adm-top{
+  background:#000;color:#fff;padding:12px 18px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--ffm);font-size:12px;font-weight:600;letter-spacing:.05em;
+}
+#adm-top-right{display:flex;gap:8px;align-items:center;}
+#adm-preview{background:var(--ac2);color:#fff;border:2px solid #fff;
+  padding:4px 11px;font-family:var(--ffm);font-weight:600;cursor:pointer;font-size:11px;}
+#adm-close{background:var(--ac);color:#fff;border:2px solid #fff;
+  padding:4px 11px;font-family:var(--ffm);font-weight:600;cursor:pointer;font-size:11px;}
+#preview-back{
+  display:none;position:fixed;top:14px;right:14px;z-index:1100;
+  background:#000;color:#fff;border:2px solid #fff;padding:9px 16px;
+  font-family:var(--ffm);font-weight:600;font-size:12px;cursor:pointer;
+  box-shadow:4px 4px 0 rgba(0,0,0,.4);letter-spacing:.04em;
+}
+
+/* LOGIN */
+#adm-login{flex:1;padding:36px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+#adm-login h2{font-family:var(--ffm);font-size:16px;font-weight:600;letter-spacing:.05em;}
+#lp{width:100%;max-width:280px;padding:12px 14px;border:3px solid #000;font-size:16px;
+  font-family:var(--ffm);font-weight:600;letter-spacing:.08em;outline:none;background:var(--bg);color:var(--tx);}
+#lp:focus{box-shadow:var(--sh);}
+#btn-login{
+  padding:12px 30px;background:#000;color:#fff;border:3px solid #000;
+  font-family:var(--ffm);font-size:14px;font-weight:600;cursor:pointer;box-shadow:var(--sh);
+}
+#btn-login:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3);}
+#lerr{font-size:12px;color:var(--ac);font-family:var(--ffm);font-weight:600;display:none;}
+
+/* ADMIN CONTENT — fills the full panel, sidebar tabs on wide screens */
+#adm-cnt{display:none;flex:1;min-height:0;}
+#adm-cnt.show{display:flex;}
+#adm-tabs{display:flex;flex-direction:row;border-bottom:3px solid #000;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x;
+  scrollbar-width:none;background:var(--bg2);flex-shrink:0;}
+#adm-tabs::-webkit-scrollbar{display:none;}
+.atab{font-family:var(--ffm);font-size:11px;font-weight:600;letter-spacing:.04em;
+  padding:12px 16px;border:none;border-right:2px solid #000;touch-action:manipulation;
+  background:transparent;cursor:pointer;white-space:nowrap;color:var(--tx);}
+.atab:hover{background:var(--bg3);}
+.atab.on{background:#000;color:#fff;}
+#adm-body{flex:1;min-height:0;display:flex;flex-direction:column;}
+@media(min-width:900px){
+  #adm-body{flex-direction:row;}
+  #adm-tabs{flex-direction:column;width:190px;flex-shrink:0;border-bottom:none;border-right:3px solid #000;overflow-x:visible;overflow-y:auto;}
+  .atab{border-right:none;border-bottom:2px solid #000;padding:14px 18px;text-align:left;}
+}
+#adm-panes{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-width:100%;}
+.apane{display:none;padding:22px;max-width:980px;overflow-x:hidden;}
+.apane.on{display:block;}
+
+/* MOBILE: shrink the admin UI + stop multi-column rows from forcing horizontal overflow */
+@media(max-width:600px){
+  .apane{padding:14px;}
+  .frow{flex-direction:column;gap:0;}
+  .frow .fg{min-width:0;width:100%;}
+  .fc{font-size:13px;padding:8px 10px;}
+  .bs{padding:9px 14px;font-size:10.5px;}
+  .bs.sm{padding:6px 10px;font-size:9.5px;}
+  .sh{font-size:10px;}
+  .layout-row{flex-wrap:wrap;row-gap:4px;}
+  .layout-row label{width:100%;}
+  .layout-row input[type=range]{flex:1 1 auto;min-width:0;}
+  .layout-row .lval{width:auto;}
+  #adm-top{padding:9px 12px;}
+  #adm-top span{font-size:10px;}
+  #adm-preview,#adm-close{padding:4px 8px;font-size:9.5px;}
+  .atab{padding:10px 12px;font-size:10px;}
+  .gg{grid-template-columns:repeat(4,1fr);}
+  .tgrid{grid-template-columns:repeat(2,1fr);}
+  .crow input[type=text]{width:76px;}
+}
+
+/* FORM */
+.fg{margin-bottom:15px;}
+.fg label{display:block;font-family:var(--ffm);font-size:10.5px;font-weight:600;
+  letter-spacing:.05em;margin-bottom:5px;color:var(--tx);}
+.fc{width:100%;padding:9px 11px;border:2px solid var(--bd);background:var(--bg);
+  font-family:var(--ff);font-size:13.5px;color:var(--tx);outline:none;}
+.fc:focus{box-shadow:var(--sh2);}
+textarea.fc{resize:vertical;min-height:72px;}
+select.fc{cursor:pointer;}
+.frow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
+.frow .fg{flex:1;min-width:130px;}
+.bs{padding:10px 19px;background:#000;color:#fff;border:2px solid #000;
+  font-family:var(--ffm);font-size:11.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh2);
+  letter-spacing:.04em;transition:transform .1s,box-shadow .1s;}
+.bs:hover{transform:translate(-1px,-1px);box-shadow:var(--sh);}
+.bs.red{background:var(--ac);}
+.bs.outline{background:transparent;color:var(--tx);}
+.bs.sm{padding:6px 12px;font-size:10.5px;}
+.div{border:none;border-top:2px dashed var(--bd2);margin:16px 0;opacity:.5;}
+.sh{font-family:var(--ffm);font-size:11px;font-weight:600;letter-spacing:.08em;
+  margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--bd);}
+.hint{font-family:var(--ffm);font-size:9.5px;color:var(--tx2);line-height:1.6;margin-bottom:10px;}
+.hint.box{border:2px solid var(--bd2);padding:9px;}
+.hint code{background:var(--bg3);padding:1px 4px;}
+
+/* GRADIENT GRID */
+.gg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px;}
+.gsw{aspect-ratio:2/1;border:2px solid #000;cursor:pointer;transition:transform .1s;}
+.gsw:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000;}
+.gsw.on{border:3px solid var(--ac);box-shadow:3px 3px 0 var(--ac);}
+
+/* THEME GRID */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.tsw{border:2px solid #000;padding:8px;cursor:pointer;transition:transform .1s;
+  font-family:var(--ffm);font-size:9.5px;font-weight:600;letter-spacing:.03em;}
+.tsw:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #000;}
+.tsw.on{border:3px solid var(--ac);}
+.tprev{display:flex;gap:3px;height:19px;margin-bottom:5px;}
+.tprev span{flex:1;border:1px solid rgba(0,0,0,.3);}
+
+/* COLOR ROWS */
+.crow{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.crow label{font-family:var(--ffm);font-size:10.5px;flex:1;font-weight:600;color:var(--tx);}
+.crow input[type=color]{width:38px;height:32px;border:2px solid #000;padding:1px;cursor:pointer;background:none;}
+.crow input[type=text]{width:90px;font-family:var(--ffm);font-size:11.5px;padding:5px 7px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);outline:none;}
+
+/* LIST ITEMS IN PANEL */
+.litem,.pitem{
+  border:2px solid var(--bd);padding:10px 12px;margin-bottom:8px;
+  background:var(--bg2);display:flex;align-items:center;gap:10px;
+}
+.litem-info,.pitem-info{flex:1;min-width:0;}
+.litem-name,.pitem-name{font-weight:600;font-size:13px;word-break:break-word;}
+.litem-url,.pitem-url{font-size:10.5px;color:var(--tx2);font-family:var(--ffm);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px;}
+
+/* TOGGLE */
+.trow{display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;border:2px solid var(--bd);margin-bottom:8px;background:var(--bg2);}
+.trow span{font-family:var(--ffm);font-size:11.5px;font-weight:600;}
+.tswitch{position:relative;width:42px;height:23px;flex-shrink:0;}
+.tswitch input{opacity:0;width:0;height:0;}
+.tslider{position:absolute;inset:0;background:#ccc;border:2px solid #000;cursor:pointer;transition:background .2s;}
+.tslider::before{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;background:#000;transition:transform .2s;}
+input:checked+.tslider{background:#000;}
+input:checked+.tslider::before{background:#fff;transform:translateX(19px);}
+
+/* STATUS BADGE */
+.sbadge{display:inline-flex;align-items:center;gap:5px;font-family:var(--ffm);font-size:10.5px;
+  font-weight:600;padding:4px 10px;border:2px solid #000;margin-top:7px;}
+.sdot{width:7px;height:7px;background:#ccc;border:1px solid #000;}
+.sdot.ok{background:#22c55e;} .sdot.err{background:var(--ac);} .sdot.wait{background:#f59e0b;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:#000;color:#fff;padding:9px 22px;font-family:var(--ffm);font-size:11px;
+  font-weight:600;border:2px solid #000;box-shadow:var(--sh);z-index:9999;
+  opacity:0;transition:opacity .3s;pointer-events:none;letter-spacing:.04em;white-space:nowrap;}
+
+/* UPLOAD BUTTONS (manual photo upload — base64, no backend needed) */
+.upload-btn{
+  display:block;width:100%;margin-top:6px;padding:8px;background:var(--bg2);
+  border:2px dashed var(--bd2);font-family:var(--ffm);font-size:10px;
+  cursor:pointer;text-align:center;color:var(--tx2);
+}
+.upload-btn:hover{background:var(--bg3);}
+input[type=file].hidden-file{display:none;}
+
+/* LAYOUT SLIDER */
+.layout-row{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+.layout-row label{font-family:var(--ffm);font-size:10.5px;font-weight:600;flex-shrink:0;width:150px;}
+.layout-row input[type=range]{flex:1;}
+.layout-row .lval{font-family:var(--ffm);font-size:10.5px;width:52px;text-align:right;}
+
+/* LAYOUT LIVE PREVIEW CARD */
+#layout-preview-wrap{border:2px solid var(--bd);margin-bottom:18px;background:var(--bg2);padding:10px;}
+#layout-preview-wrap .lp-label{font-family:var(--ffm);font-size:9.5px;color:var(--tx2);margin-bottom:8px;letter-spacing:.05em;}
+#layout-preview{
+  transform-origin:top left;width:360px;height:220px;overflow:hidden;position:relative;
+  border:2px solid var(--bd);background:#fff;
+}
+#layout-preview iframe{width:1000%;height:1000%;transform:scale(.1);transform-origin:top left;border:0;pointer-events:none;}
+
+/* BULK IMPORT TEXTAREA */
+.bulk-area{width:100%;font-family:var(--ffm);font-size:11px;padding:9px 11px;
+  border:2px solid var(--bd);background:var(--bg);color:var(--tx);outline:none;min-height:120px;resize:vertical;}
+
+/* ORDERS TABLE (payment verification) */
+.order-row{border:2px solid var(--bd);padding:10px 12px;margin-bottom:8px;background:var(--bg2);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.order-info{flex:1;min-width:160px;}
+.order-id{font-family:var(--ffm);font-weight:700;font-size:12px;}
+.order-meta{font-family:var(--ffm);font-size:10px;color:var(--tx2);margin-top:2px;}
+.order-amt{font-family:var(--ffm);font-weight:700;font-size:14px;}
+
+/* SECTION HIDDEN */
+.shidden{display:none!important;}
+/* EMPTY STATE */
+.emp{text-align:center;padding:26px 14px;font-family:var(--ffm);font-size:11px;
+  color:var(--tx2);border:2px dashed var(--bd);letter-spacing:.05em;}
+
+/* RESPONSIVE */
+@media(max-width:460px){
+  #prof{flex-direction:column;}
+  #proj-grid{grid-template-columns:1fr;}
+  .gg{grid-template-columns:repeat(4,1fr);}
+  .tgrid{grid-template-columns:repeat(3,1fr);}
+}
+
+/* ═══ FIX: panel lebih kecil, tidak ada yang terpotong ═══ */
+#adm-panel{font-size:13px}
+@media(min-width:900px){#adm-panel{max-width:940px;height:88vh;height:88dvh}#adm-tabs{width:150px}}
+.apane{max-width:100%;padding:16px;overflow-x:hidden}
+.apane *{min-width:0}
+.fc,.bulk-area,.bs{max-width:100%}
+.frow .fg{min-width:min(120px,100%)}
+.layout-row{flex-wrap:wrap}
+.layout-row label{width:100%}
+.layout-row input[type=range]{flex:1 1 140px}
+.litem,.pitem,.order-row,.crow,.trow{flex-wrap:wrap}
+.litem-url,.pitem-url{max-width:100%}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))!important}
+.gg{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))!important}
+#layout-preview{width:100%;max-width:100%}
+.pay-btn-left{min-width:0}.pay-btn-action{flex-shrink:0}.pay-btn-item{cursor:pointer}
+.atab{padding:10px 12px;font-size:10.5px}
+#adm-top{padding:9px 14px}
+/* link boxes: grid 12 kolom, lebar/tinggi diatur per kotak */
+#links-list{display:flex;flex-direction:column;gap:16px}
+.lgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.lg-h{font-family:var(--ffm);font-size:10px;font-weight:600;letter-spacing:.08em;border-bottom:2px solid var(--bd);margin-bottom:8px;padding-bottom:3px}
+.lbtn{min-width:0;overflow:hidden;background-size:cover;background-position:center}
+.lim{width:44px;height:44px;object-fit:cover;border:2px solid #000;flex-shrink:0}
+.lthumb{width:34px;height:34px;object-fit:cover;border:2px solid #000;flex-shrink:0}
+.mv{padding:4px 8px}
+
+/* fix: konten panel melebar melewati layar (tab nowrap mendorong lebar) */
+#adm-cnt,#adm-body,#adm-panes,#adm-tabs{min-width:0;max-width:100%}
+#adm-cnt.show{width:100%}
+.emp,.hint code,.hint,.litem-name{overflow-wrap:anywhere}
+@media(max-width:600px){
+  #adm-panel{zoom:.86}
+  #adm-tabs{flex-wrap:wrap;overflow:visible;touch-action:auto}
+  .atab{flex:1 1 auto;border-bottom:2px solid #000;text-align:center;padding:8px 6px;font-size:10px}
+  .sh{font-size:10px}.hint{font-size:9px}
+  .fc{font-size:12.5px;padding:7px 9px}
+  .bs{font-size:10.5px;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a id="site-title" href="#">M4NZ4 - PROJECT - BIOKU</a>
+  <div id="ver-badge">v<span id="ver-txt">1.1.0</span></div>
+</header>
+
+<!-- BANNER -->
+<div id="banner">
+  <div id="banner-bg"></div>
+  <div id="banner-ov"></div>
+  <div id="banner-cnt">
+    <h1 id="banner-h1">M4NZ4 - PROJECT - BIOKU</h1>
+    <div id="banner-sub">// builder · developer · creator</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- PROFILE -->
+  <section id="prof">
+    <div id="prof-photo">
+      <img id="prof-img" src="" alt="">
+      <span id="prof-init">M4</span>
+      <div class="edit-ov" onclick="triggerPhotoUpload()">📷</div>
+    </div>
+    <div id="prof-info">
+      <div id="prof-name">M4NZ4</div>
+      <div id="prof-handle">@m4nz4</div>
+      <div id="prof-bio">Builder · Developer · Payment Gateway Integrator.</div>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links-sec">
+    <div class="slabel">// MY SOCIAL LINKS</div>
+    <div id="links-list"></div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="pay-sec">
+    <div class="slabel">// BAYAR PAYMENT VIA QRIS</div>
+    <div class="pay-card">
+      <div class="pay-hdr"><span>⚡</span><span id="pay-hdr-title">QRIS · TemanQRIS</span></div>
+      <div class="pay-body">
+        <div id="pay-desc-txt" class="pay-desc-txt"></div>
+        <div id="pay-methods" class="methods-row"></div>
+        <div id="pay-btns" class="pay-btns"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="proj-sec">
+    <div class="slabel">// PROJECTS</div>
+    <div id="proj-grid"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="ftr"><span id="ftr-txt">© 2026 M4NZ4</span></footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ OK</div>
+
+<!-- FLOATING "BACK TO PANEL" BUTTON (shown while previewing the live page) -->
+<button id="preview-back" onclick="exitPreview()">🔙 KEMBALI KE PANEL</button>
+
+<!-- ADMIN OVERLAY -->
+<div id="adm-ov">
+  <div id="adm-panel">
+    <div id="adm-top">
+      <span>🔐 ADMIN PANEL</span>
+      <div id="adm-top-right">
+        <button id="adm-preview" onclick="enterPreview()" style="display:none;">👁 PREVIEW</button>
+        <button id="adm-close" onclick="closeAdmin()">✕ TUTUP</button>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="adm-login">
+      <h2>// MASUK PANEL</h2>
+      <input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <div id="lerr">❌ Password salah!</div>
+      <button id="btn-login" onclick="doLogin()">MASUK →</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div id="adm-cnt">
+      <div id="adm-body">
+        <div id="adm-tabs">
+          <button class="atab on" onclick="tab('profil',this)">PROFIL</button>
+          <button class="atab" onclick="tab('banner',this)">BANNER</button>
+          <button class="atab" onclick="tab('links',this)">LINKS</button>
+          <button class="atab" onclick="tab('projects',this)">PROJECTS</button>
+          <button class="atab" onclick="tab('payment',this)">PAYMENT</button>
+          <button class="atab" onclick="tab('orders',this)">PESANAN</button>
+          <button class="atab" onclick="tab('tema',this)">TEMA</button>
+          <button class="atab" onclick="tab('layout',this)">LAYOUT</button>
+          <button class="atab" onclick="tab('settings',this)">SETTINGS</button>
+        </div>
+
+        <div id="adm-panes">
+
+        <!-- PROFIL -->
+        <div class="apane on" id="pane-profil">
+          <div class="fg"><label>NAMA</label><input class="fc" id="p-name" type="text" placeholder="M4NZ4"></div>
+          <div class="fg"><label>HANDLE</label><input class="fc" id="p-handle" type="text" placeholder="@m4nz4"></div>
+          <div class="fg"><label>BIO</label><textarea class="fc" id="p-bio" rows="3" placeholder="Ceritain diri kamu..."></textarea></div>
+          <div class="fg"><label>URL FOTO PROFIL</label><input class="fc" id="p-photo" type="text" placeholder="https://...">
+            <label class="upload-btn" onclick="document.getElementById('photo-file-input').click()">📁 atau upload foto dari HP/PC (disimpan sbg Base64 di browser)</label>
+            <input type="file" class="hidden-file" id="photo-file-input" accept="image/*" onchange="uploadPhotoFile(this,'p-photo')">
+          </div>
+          <div class="fg"><label>INISIAL (jika tidak ada foto)</label><input class="fc" id="p-initials" type="text" placeholder="M4" maxlength="4"></div>
+          <button class="bs" onclick="saveProfil()">SIMPAN PROFIL</button>
+        </div>
+
+        <!-- BANNER -->
+        <div class="apane" id="pane-banner">
+          <div class="fg"><label>JUDUL BANNER</label><input class="fc" id="b-title" type="text" placeholder="M4NZ4 - PROJECT - BIOKU"></div>
+          <div class="fg"><label>TAGLINE / SUBTITLE</label><input class="fc" id="b-tagline" type="text" placeholder="// builder · developer · creator"></div>
+          <div class="fg"><label>URL FOTO BANNER (kosong = gradient)</label>
+            <input class="fc" id="b-photo" type="text" placeholder="https://...">
+            <label class="upload-btn" onclick="document.getElementById('banner-file-input').click()">📁 Upload foto banner dari HP/PC (Base64)</label>
+            <input type="file" class="hidden-file" id="banner-file-input" accept="image/*" onchange="uploadPhotoFile(this,'b-photo')">
+          </div>
+          <hr class="div">
+          <div class="sh">PILIH GRADIENT BAWAAN</div>
+          <div class="gg" id="grad-grid"></div>
+          <div class="fg"><label>CUSTOM GRADIENT CSS</label><input class="fc" id="b-custom-grad" type="text" placeholder="linear-gradient(135deg, #000, #fff)"></div>
+          <button class="bs" onclick="saveBanner()">SIMPAN BANNER</button>
+        </div>
+
+        <!-- LINKS -->
+        <div class="apane" id="pane-links">
+          <div class="sh">LINK AKTIF</div>
+          <div id="links-panel"></div>
+          <hr class="div">
+          <div class="sh" id="nl-title">TAMBAH SATU LINK</div>
+          <div class="frow">
+            <div class="fg"><label>LABEL</label><input class="fc" id="nl-label" type="text" placeholder="GitHub"></div>
+            <div class="fg"><label>URL / API</label><input class="fc" id="nl-url" type="url" placeholder="https://..."></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>GRUP</label><input class="fc" id="nl-group" list="grp-list" type="text" placeholder="mis. Sosmed / API"></div>
+            <div class="fg"><label>IKON EMOJI</label><input class="fc" id="nl-icon" type="text" placeholder="🔗" maxlength="4"></div>
+          </div>
+          <datalist id="grp-list"></datalist>
+          <div class="frow">
+            <div class="fg"><label>WARNA BG</label><input class="fc" id="nl-color" type="color" value="#000000" style="height:36px;padding:1px;"></div>
+            <div class="fg"><label>WARNA TEKS</label><input class="fc" id="nl-txcolor" type="color" value="#ffffff" style="height:36px;padding:1px;"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>LEBAR KOTAK</label><select class="fc" id="nl-span"><option value="12">100%</option><option value="9">75%</option><option value="8">66%</option><option value="6">50%</option><option value="4">33%</option><option value="3">25%</option></select></div>
+            <div class="fg"><label>TINGGI (px, 0=otomatis)</label><input class="fc" id="nl-h" type="number" min="0" max="400" placeholder="0"></div>
+            <div class="fg"><label>FONT (px, 0=otomatis)</label><input class="fc" id="nl-fs" type="number" min="0" max="40" placeholder="0"></div>
+          </div>
+          <div class="fg"><label>FOTO KOTAK (langsung dari galeri / kamera, bukan link)</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="bs sm" onclick="el('nl-file').click()">📁 GALERI</button>
+              <button type="button" class="bs sm" onclick="el('nl-cam').click()">📷 KAMERA</button>
+              <button type="button" class="bs sm outline" onclick="clearNlImg()">🗑 HAPUS</button>
+              <select class="fc" id="nl-imgmode" style="width:auto;"><option value="cover">Foto jadi background</option><option value="thumb">Foto kecil di kiri</option></select>
+              <span id="nl-imgprev" class="hint" style="margin:0;">(tanpa foto)</span>
+            </div>
+            <input type="file" class="hidden-file" id="nl-file" accept="image/*" onchange="linkImg(this)">
+            <input type="file" class="hidden-file" id="nl-cam" accept="image/*" capture="environment" onchange="linkImg(this)">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="bs" id="nl-save" onclick="addLink()">+ TAMBAH</button>
+            <button class="bs outline" id="nl-cancel" onclick="cancelEdit()" style="display:none;">BATAL</button>
+          </div>
+          <hr class="div">
+          <div class="sh">GRUP LINK — TAMBAH BANYAK SEKALIGUS</div>
+          <div class="hint">
+            Tempel langsung banyak link sekaligus, tidak perlu satu-satu. Dua format didukung — JSON array:<br>
+            <code>[{"label":"GitHub","url":"https://github.com/xxx","icon":"🐙","color":"#000","textColor":"#fff"}]</code><br>
+            Atau satu baris per link (label|url|icon|warnabg|warnateks|grup):<br>
+            <code>GitHub|https://github.com/xxx|🐙|#000|#fff</code>
+          </div>
+          <div class="fg"><label>MASUKKAN SEMUA KE GRUP (opsional)</label><input class="fc" id="bulk-group" list="grp-list" type="text" placeholder="mis. API Gateway"></div>
+          <textarea class="bulk-area" id="bulk-links-area" placeholder='GitHub|https://github.com|🐙|#000|#fff
+Instagram|https://instagram.com|📸|#E1306C|#fff
+Telegram|https://t.me|✈️|#2CA5E0|#fff'></textarea>
+          <div style="margin-top:9px;display:flex;gap:8px;">
+            <button class="bs" onclick="bulkAddLinks()">IMPORT SEMUA →</button>
+            <button class="bs outline sm" onclick="document.getElementById('bulk-links-area').value=JSON.stringify(D.links,null,2)">EXPORT JSON</button>
+          </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="apane" id="pane-projects">
+          <div class="sh">PROJECT AKTIF</div>
+          <div id="proj-panel"></div>
+          <hr class="div">
+          <div class="sh">TAMBAH PROJECT</div>
+          <div class="frow">
+            <div class="fg"><label>NAMA</label><input class="fc" id="np-name" type="text" placeholder="Web Project XYZ"></div>
+            <div class="fg"><label>TIPE</label>
+              <select class="fc" id="np-type"><option>WEB</option><option>APP</option><option>API</option><option>BOT</option><option>TOOL</option><option>FILE</option><option>LAINNYA</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>DESKRIPSI</label><textarea class="fc" id="np-desc" rows="2" placeholder="Deskripsi singkat..."></textarea></div>
+          <div class="fg"><label>URL PROJECT / LINK</label><input class="fc" id="np-url" type="url" placeholder="https://..."></div>
+          <div class="fg"><label>URL THUMBNAIL</label>
+            <input class="fc" id="np-thumb" type="text" placeholder="https://... (kosong = emoji)">
+            <label class="upload-btn" onclick="document.getElementById('thumb-file-input').click()">📁 Upload thumbnail dari HP/PC (Base64)</label>
+            <input type="file" class="hidden-file" id="thumb-file-input" accept="image/*" onchange="uploadPhotoFile(this,'np-thumb')">
+          </div>
+          <div class="fg"><label>EMOJI PLACEHOLDER</label><input class="fc" id="np-emoji" type="text" placeholder="🚀" maxlength="4"></div>
+          <button class="bs" onclick="addProject()">+ TAMBAH PROJECT</button>
+        </div>
+
+        <!-- PAYMENT CONFIG -->
+        <div class="apane" id="pane-payment">
+          <div class="sh">TEMANQRIS — JALUR MANUAL (QRIS MILIK SENDIRI)</div>
+          <div class="hint box">
+            Memakai <code>/api/qris/payment-link</code> (bukan Payment Gateway), jadi mendukung nominal mulai <b>Rp1</b>, tanpa KYC, dan tanpa potongan biaya layanan gateway. Dana masuk langsung ke QRIS Anda sendiri.<br><br>
+            Konfirmasi <b>tidak otomatis</b> dicocokkan sistem. Alurnya — pembeli bayar → tekan "SAYA SUDAH BAYAR" di halaman bayar → Anda cek mutasi rekening/e-wallet di tab <b>PESANAN</b> → klik "Tandai Lunas".<br><br>
+            API Key &amp; Webhook Secret disimpan di <b>Environment Variables</b> server (bukan di sini, bukan di browser). Lihat file <code>.env</code> / <code>README.md</code> pada project.
+          </div>
+          <div class="fg"><label>CEK KONEKSI API</label>
+            <button class="bs sm" onclick="checkUsageStatus()">CEK STATUS →</button>
+            <div id="gw-status-wrap" style="margin-top:9px;"></div>
+          </div>
+          <hr class="div">
+          <div class="sh">KONFIGURASI TAMPILAN PAYMENT</div>
+          <div class="fg"><label>JUDUL SECTION PAYMENT</label><input class="fc" id="pay-sec-title" type="text" placeholder="QRIS · TemanQRIS"></div>
+          <div class="fg"><label>DESKRIPSI</label><textarea class="fc" id="pay-sec-desc" rows="2" placeholder="Bayar via QRIS otomatis..."></textarea></div>
+          <div class="fg"><label>LABEL METODE (pisah koma)</label><input class="fc" id="pay-sec-methods" type="text" placeholder="GoPay, OVO, Dana, BCA, BNI"></div>
+          <hr class="div">
+          <div class="sh">TOMBOL PEMBAYARAN (gaya Telegram)</div>
+          <div class="hint">Setiap tombol membawa pembeli ke halaman <code>bayar.html</code>. Pembeli bisa mengisi nominal sendiri (Rp1 sampai maksimal), lalu QRIS dibuat. Order ID mengikuti JENIS (DON- donasi, PRD- produk, JSA- jasa, BYR- lainnya).</div>
+          <div id="pay-btns-panel"></div>
+          <div class="frow">
+            <div class="fg"><label>EMOJI</label><input class="fc" id="pb-emoji" type="text" placeholder="☕" maxlength="4"></div>
+            <div class="fg"><label>JUDUL TOMBOL</label><input class="fc" id="pb-title" type="text" placeholder="Beliin Bos Kopi"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>JENIS</label><select class="fc" id="pb-type"><option value="donasi">Donasi</option><option value="produk">Produk</option><option value="jasa">Jasa</option><option value="lain">Lainnya</option></select></div>
+            <div class="fg"><label>NOMINAL SARAN (opsional)</label><input class="fc" id="pb-amount" type="number" min="0" placeholder="10000"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>MIN (RP)</label><input class="fc" id="pb-min" type="number" min="1" placeholder="1"></div>
+            <div class="fg"><label>MAKS (RP)</label><input class="fc" id="pb-max" type="number" max="100000000" placeholder="100000000"></div>
+          </div>
+          <div class="fg"><label>DESKRIPSI TOMBOL</label><input class="fc" id="pb-desc" type="text" placeholder="Traktir segelas kopi buat developer"></div>
+          <button class="bs" onclick="addPayBtn()">+ TAMBAH TOMBOL</button>
+          <hr class="div">
+          <div class="sh">IMPORT BANYAK TOMBOL (JSON)</div>
+          <textarea class="bulk-area" id="bulk-paybtn-area" placeholder='[{"emoji":"☕","title":"Beliin Bos Kopi","desc":"Traktir kopi","amount":10000,"type":"donasi","min":1,"max":5000000}]'></textarea>
+          <div style="margin-top:9px;"><button class="bs" onclick="bulkAddPayBtns()">IMPORT SEMUA →</button></div>
+          <hr class="div">
+          <div class="sh">TEST GENERATE QRIS</div>
+          <div class="frow" style="margin-top:4px;">
+            <input class="fc" id="test-amt" type="number" placeholder="1" min="1" style="flex:1;">
+            <button class="bs sm" onclick="testQRIS()">TEST →</button>
+          </div>
+          <div id="test-qr-res" style="margin-top:10px;"></div>
+          <button class="bs" onclick="savePayConfig()">SIMPAN KONFIGURASI</button>
+        </div>
+
+        <!-- ORDERS / PESANAN -->
+        <div class="apane" id="pane-orders">
+          <div class="sh">PESANAN MENUNGGU KONFIRMASI</div>
+          <div class="hint">Pembeli sudah menekan "SAYA SUDAH BAYAR". Cek mutasi rekening/e-wallet Anda, lalu tandai lunas di sini.</div>
+          <button class="bs sm" onclick="loadOrders('awaiting_confirmation')">🔄 REFRESH</button>
+          <div id="orders-awaiting" style="margin-top:12px;"></div>
+          <hr class="div">
+          <div class="sh">PESANAN MENUNGGU PEMBAYARAN</div>
+          <button class="bs sm outline" onclick="loadOrders('pending')">🔄 REFRESH</button>
+          <div id="orders-pending" style="margin-top:12px;"></div>
+          <hr class="div">
+          <div class="sh">RIWAYAT LUNAS TERBARU</div>
+          <button class="bs sm outline" onclick="loadOrders('paid')">🔄 REFRESH</button>
+          <div id="orders-paid" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- TEMA -->
+        <div class="apane" id="pane-tema">
+          <div class="sh">TEMA PRESET (12 PILIHAN)</div>
+          <div class="tgrid" id="theme-grid"></div>
+          <hr class="div">
+          <div class="sh">CUSTOM WARNA LENGKAP</div>
+          <div class="crow"><label>Background Utama</label><input type="color" id="c-bg" oninput="pvc('--bg',this.value);syncTxt('ct-bg',this.value)"><input type="text" id="ct-bg" placeholder="#ffffff" oninput="syncPicker('c-bg',this.value);pvc('--bg',this.value)"></div>
+          <div class="crow"><label>Background 2</label><input type="color" id="c-bg2" oninput="pvc('--bg2',this.value);syncTxt('ct-bg2',this.value)"><input type="text" id="ct-bg2" placeholder="#f5f5f5" oninput="syncPicker('c-bg2',this.value);pvc('--bg2',this.value)"></div>
+          <div class="crow"><label>Teks Utama</label><input type="color" id="c-tx" oninput="pvc('--tx',this.value);syncTxt('ct-tx',this.value)"><input type="text" id="ct-tx" placeholder="#000000" oninput="syncPicker('c-tx',this.value);pvc('--tx',this.value)"></div>
+          <div class="crow"><label>Teks Sekunder</label><input type="color" id="c-tx2" oninput="pvc('--tx2',this.value);syncTxt('ct-tx2',this.value)"><input type="text" id="ct-tx2" placeholder="#444444" oninput="syncPicker('c-tx2',this.value);pvc('--tx2',this.value)"></div>
+          <div class="crow"><label>Border / Outline</label><input type="color" id="c-bd" oninput="pvc('--bd',this.value);syncTxt('ct-bd',this.value)"><input type="text" id="ct-bd" placeholder="#000000" oninput="syncPicker('c-bd',this.value);pvc('--bd',this.value)"></div>
+          <div class="crow"><label>Tombol Background</label><input type="color" id="c-btn" oninput="pvc('--btn-bg',this.value);syncTxt('ct-btn',this.value)"><input type="text" id="ct-btn" placeholder="#000000" oninput="syncPicker('c-btn',this.value);pvc('--btn-bg',this.value)"></div>
+          <div class="crow"><label>Tombol Teks</label><input type="color" id="c-btntx" oninput="pvc('--btn-tx',this.value);syncTxt('ct-btntx',this.value)"><input type="text" id="ct-btntx" placeholder="#ffffff" oninput="syncPicker('c-btntx',this.value);pvc('--btn-tx',this.value)"></div>
+          <div class="crow"><label>Card Background</label><input type="color" id="c-card" oninput="pvc('--card',this.value);syncTxt('ct-card',this.value)"><input type="text" id="ct-card" placeholder="#ffffff" oninput="syncPicker('c-card',this.value);pvc('--card',this.value)"></div>
+          <div class="crow"><label>Aksen / Alert</label><input type="color" id="c-ac" oninput="pvc('--ac',this.value);syncTxt('ct-ac',this.value)"><input type="text" id="ct-ac" placeholder="#ff3b3b" oninput="syncPicker('c-ac',this.value);pvc('--ac',this.value)"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="bs" onclick="saveTema()">SIMPAN TEMA</button>
+            <button class="bs outline" onclick="resetTema()">RESET DEFAULT</button>
+          </div>
+        </div>
+
+        <!-- LAYOUT -->
+        <div class="apane" id="pane-layout">
+          <div class="sh">PREVIEW LIVE</div>
+          <div id="layout-preview-wrap">
+            <div class="lp-label">Perubahan di bawah langsung terlihat di halaman asli. Klik "👁 PREVIEW" di pojok kanan atas kapan saja untuk melihat tampilan penuh tanpa panel.</div>
+          </div>
+          <div class="sh">UKURAN PER BAGIAN (LEBAR / PANJANG)</div>
+          <div class="layout-row">
+            <label>LEBAR MAX KONTEN</label>
+            <input type="range" id="l-mainw" min="320" max="800" step="10" value="560" oninput="previewLayout()">
+            <span class="lval" id="l-mainw-v">560px</span>
+          </div>
+          <div class="layout-row">
+            <label>PADDING SAMPING</label>
+            <input type="range" id="l-px" min="0" max="40" step="2" value="12" oninput="previewLayout()">
+            <span class="lval" id="l-px-v">12px</span>
+          </div>
+          <div class="layout-row">
+            <label>TINGGI BANNER</label>
+            <input type="range" id="l-banh" min="100" max="400" step="10" value="170" oninput="previewLayout()">
+            <span class="lval" id="l-banh-v">170px</span>
+          </div>
+          <div class="layout-row">
+            <label>UKURAN FOTO PROFIL</label>
+            <input type="range" id="l-photosz" min="50" max="150" step="5" value="72" oninput="previewLayout()">
+            <span class="lval" id="l-photosz-v">72px</span>
+          </div>
+          <div class="layout-row">
+            <label>JARAK ANTAR KOTAK</label>
+            <input type="range" id="l-gap" min="0" max="24" step="1" value="8" oninput="previewLayout()">
+            <span class="lval" id="l-gap-v">8px</span>
+          </div>
+          <div class="layout-row">
+            <label>RADIUS SUDUT KOTAK</label>
+            <input type="range" id="l-radius" min="0" max="24" step="1" value="0" oninput="previewLayout()">
+            <span class="lval" id="l-radius-v">0px</span>
+          </div>
+          <hr class="div">
+          <div class="sh">SHADOW KARTU</div>
+          <div class="layout-row">
+            <label>BESAR SHADOW (px)</label>
+            <input type="range" id="l-sh" min="0" max="12" step="1" value="3" oninput="previewLayout()">
+            <span class="lval" id="l-sh-v">3px</span>
+          </div>
+          <button class="bs" onclick="saveLayout()">SIMPAN LAYOUT</button>
+          <button class="bs outline sm" style="margin-left:8px;" onclick="resetLayout()">RESET</button>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="apane" id="pane-settings">
+          <div class="sh">VERSI & INFO</div>
+          <div class="fg"><label>NOMOR VERSI</label><input class="fc" id="s-ver" type="text" placeholder="1.1.0"></div>
+          <div class="fg"><label>FOOTER TEXT</label><input class="fc" id="s-footer" type="text" placeholder="© 2026 M4NZ4"></div>
+          <hr class="div">
+          <div class="sh">VISIBILITAS SECTION</div>
+          <div class="trow"><span>Section: LINKS</span><label class="tswitch"><input type="checkbox" id="tog-links" checked onchange="toggleSec('links-sec',this.checked)"><span class="tslider"></span></label></div>
+          <div class="trow"><span>Section: PAYMENT</span><label class="tswitch"><input type="checkbox" id="tog-pay" checked onchange="toggleSec('pay-sec',this.checked)"><span class="tslider"></span></label></div>
+          <div class="trow"><span>Section: PROJECTS</span><label class="tswitch"><input type="checkbox" id="tog-proj" checked onchange="toggleSec('proj-sec',this.checked)"><span class="tslider"></span></label></div>
+          <hr class="div">
+          <div class="sh">GANTI PASSWORD ADMIN (gerbang panel, tersimpan di browser ini)</div>
+          <div class="frow">
+            <div class="fg"><label>PASSWORD BARU</label><input class="fc" id="s-np" type="password" placeholder="••••••••"></div>
+            <div class="fg"><label>KONFIRMASI</label><input class="fc" id="s-np2" type="password" placeholder="••••••••"></div>
+          </div>
+          <div id="pass-msg" style="font-family:var(--ffm);font-size:10px;margin-bottom:8px;display:none;"></div>
+          <hr class="div">
+          <div class="hint"><b>Supabase:</b> setelah ADMIN SECRET diisi, setiap perubahan otomatis tersimpan ke server (foto jadi URL) dan langsung terlihat di semua HP. Tombol ☁ SIMPAN KE SERVER untuk kirim manual / pindahan data lama. UNDUH/IMPOR site.json = cadangan.</div>
+          <div class="sh">ADMIN SECRET (untuk verifikasi pembayaran di tab PESANAN)</div>
+          <div class="hint">Harus sama persis dengan <code>ADMIN_API_SECRET</code> di Environment Variables server. Disimpan hanya di browser ini (localStorage), tidak pernah dikirim ke tempat lain selain backend Anda sendiri.</div>
+          <div class="fg"><input class="fc" id="s-admin-secret" type="password" placeholder="Samakan dengan ADMIN_API_SECRET di .env"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="bs" onclick="saveSettings()">SIMPAN SETTINGS</button>
+            <button class="bs" onclick="saveServer(true)">☁ SIMPAN KE SERVER</button>
+            <button class="bs outline" onclick="downloadSite()">⬇ UNDUH site.json</button>
+            <button class="bs outline" onclick="el('imp-file').click()">⬆ IMPOR site.json</button>
+            <input type="file" class="hidden-file" id="imp-file" accept=".json,application/json" onchange="importSite(this)">
+            <button class="bs outline" onclick="if(confirm('Timpa data di browser ini dengan site.json dari server?'))syncServer()">⟳ AMBIL DARI SERVER</button>
+            <button class="bs red sm" onclick="if(confirm('Reset semua data ke default?'))resetAll()">RESET SEMUA</button>
+          </div>
+          <hr class="div">
+          <div class="sh">AKSES PANEL</div>
+          <div class="hint">Klik badge versi (pojok kanan atas) 3× berturut-turut, atau tekan <code>Alt+Shift+A</code>, untuk membuka panel ini.</div>
+        </div>
+
+        </div><!-- end adm-panes -->
+      </div><!-- end adm-body -->
+    </div><!-- end adm-cnt -->
+  </div><!-- end adm-panel -->
+</div><!-- end adm-ov -->
+
+<script>
+// ═══════════════════════════════════
+// DATA
+// ═══════════════════════════════════
+const DD={
+  version:'1.1.0',password:'admin123',adminSecret:'',
+  profil:{name:'M4NZ4',handle:'@m4nz4',bio:'Builder · Developer · Payment Gateway Integrator. Semua project ada di sini.',photo:'',initials:'M4'},
+  banner:{title:'M4NZ4 - PROJECT - BIOKU',tagline:'// builder · developer · creator',photo:'',gradient:'linear-gradient(135deg,#000,#333)',customGradient:''},
+  links:[
+    {id:1,label:'GitHub',url:'https://github.com',icon:'🐙',color:'#000',textColor:'#fff'},
+    {id:2,label:'Instagram',url:'https://instagram.com',icon:'📸',color:'#E1306C',textColor:'#fff'},
+    {id:3,label:'Telegram',url:'https://t.me',icon:'✈️',color:'#2CA5E0',textColor:'#fff'},
+  ],
+  projects:[
+    {id:1,name:'Bio Web Brutalism',type:'WEB',desc:'Template bio web dengan admin panel tersembunyi. Full customizable.',url:'#',thumb:'',emoji:'🌐'},
+    {id:2,name:'TemanQRIS Integration',type:'API',desc:'Payment QRIS manual. Pembeli konfirmasi, admin verifikasi cepat.',url:'https://temanqris.com',thumb:'',emoji:'⚡'},
+  ],
+  payment:{
+    title:'QRIS · TemanQRIS',
+    desc:'Bayar via QRIS, mulai dari Rp1. Tekan "Sudah Bayar" setelah transfer.',
+    methods:'GoPay, OVO, Dana, BCA, BNI, BRI, Mandiri, QRIS',
+    payBtns:[
+      {id:1,emoji:'☕',title:'Beliin Bos Kopi',desc:'Traktir segelas kopi',amount:10000,type:'donasi',min:1,max:100000000},
+      {id:2,emoji:'💰',title:'Bayar Produk',desc:'Bayar produk / jasa',amount:0,type:'produk',min:1,max:100000000},
+    ],
+  },
+  tema:{bg:'#fff',bg2:'#f5f5f5',bg3:'#ececec',tx:'#000',tx2:'#444',bd:'#000',btnBg:'#000',btnTx:'#fff',card:'#fff',ac:'#ff3b3b'},
+  layout:{mainW:560,px:12,banH:170,photoSz:72,sh:3,gap:8,radius:0},
+  sections:{links:true,payment:true,projects:true},
+  footer:'© 2026 M4NZ4. Built with Claude Ai',
+};
+function ld(){try{const s=localStorage.getItem('m4nz4v2');return s?JSON.parse(s):JSON.parse(JSON.stringify(DD));}catch{return JSON.parse(JSON.stringify(DD));}}
+function sd(){try{localStorage.setItem('m4nz4v2',JSON.stringify(D));}catch{alert('Penyimpanan browser penuh. Hapus beberapa data lalu simpan lagi.');}try{scheduleSync();}catch{}}
+let D=ld();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function J(r){const t=await r.text();try{return JSON.parse(t);}catch{return{success:false,noApi:true,error:(r.status===404||r.status===405)?'Backend /api tidak aktif di hosting ini (HTTP '+r.status+'). Pastikan folder api/ ada di root repo dan ikut ter-deploy.':'Server tidak mengirim JSON (HTTP '+r.status+').'};}}
+const imgC={};
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open('m4nz4img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});}
+async function idbPut(k,b){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('i','readwrite');t.objectStore('i').put(b,k);t.oncomplete=ok;t.onerror=()=>no(t.error);});}
+async function loadImgs(){try{const d=await idb();await new Promise(ok=>{const q=d.transaction('i').objectStore('i').openCursor();q.onsuccess=()=>{const c=q.result;if(c){imgC[c.key]=URL.createObjectURL(c.value);c.continue();}else ok();};q.onerror=ok;});}catch{}}
+function imgSrc(v){return v&&String(v).startsWith('idb:')?(imgC[v.slice(4)]||''):(v||'');}
+function shrink(f,max){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.82);URL.revokeObjectURL(im.src);};im.src=URL.createObjectURL(f);});}
+const b2d=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b);});
+async function pickImg(f,max){const b=await shrink(f,Math.min(max||600,800));return await b2d(b);}
+async function idbGet(k){const d=await idb();return new Promise(ok=>{const q=d.transaction('i').objectStore('i').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}
+// ubah foto lama "idb:xxx" (hanya ada di browser ini) jadi data URL agar ikut di JSON
+async function embedImgs(o){
+  if(typeof o==='string'){if(o.startsWith('idb:')){try{const b=await idbGet(o.slice(4));return b?await b2d(b):'';}catch{return '';}}return o;}
+  if(Array.isArray(o)){const r=[];for(const v of o)r.push(await embedImgs(v));return r;}
+  if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o))r[k]=await embedImgs(o[k]);return r;}
+  return o;
+}
+function mergeData(base,j){const o=JSON.parse(JSON.stringify(base));for(const k of Object.keys(j||{})){const v=j[k];o[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k]))?{...o[k],...v}:v;}return o;}
+async function fetchSite(){const r=await fetch('/site.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!j.profil)throw new Error('Format salah');return j;}
+
+
+// ═══════════════════════════════════
+// GRADIENTS & THEMES
+// ═══════════════════════════════════
+const GRADS=[
+  'linear-gradient(135deg,#000,#434343)','linear-gradient(135deg,#1a1a2e,#0f3460)',
+  'linear-gradient(135deg,#200122,#6f0000)','linear-gradient(135deg,#0f2027,#2c5364)',
+  'linear-gradient(135deg,#000428,#004e92)','linear-gradient(135deg,#1f4037,#99f2c8)',
+  'linear-gradient(135deg,#870000,#190a05)','linear-gradient(135deg,#232526,#414345)',
+  'linear-gradient(135deg,#4b6cb7,#182848)','linear-gradient(135deg,#667eea,#764ba2)',
+  'linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)',
+  'linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)',
+  'linear-gradient(135deg,#a18cd1,#fbc2eb)','linear-gradient(135deg,#ffecd2,#fcb69f)',
+  'linear-gradient(135deg,#ff9a9e,#fecfef)','linear-gradient(135deg,#a1c4fd,#c2e9fb)',
+  'linear-gradient(135deg,#fd7943,#fd5f52)','linear-gradient(135deg,#2d2d2d,#000)',
+];
+const THEMES=[
+  {n:'BRUTALISM',bg:'#fff',bg2:'#f5f5f5',tx:'#000',tx2:'#444',bd:'#000',btnBg:'#000',btnTx:'#fff',card:'#fff',ac:'#ff3b3b'},
+  {n:'MIDNIGHT',bg:'#0a0a0a',bg2:'#111',tx:'#fff',tx2:'#aaa',bd:'#fff',btnBg:'#fff',btnTx:'#000',card:'#111',ac:'#00ff88'},
+  {n:'NEON GREEN',bg:'#0d0d0d',bg2:'#111',tx:'#00ff41',tx2:'#009b2a',bd:'#00ff41',btnBg:'#00ff41',btnTx:'#000',card:'#0d0d0d',ac:'#00ff41'},
+  {n:'BLUEPRINT',bg:'#003380',bg2:'#002266',tx:'#fff',tx2:'#aaccff',bd:'#fff',btnBg:'#fff',btnTx:'#003380',card:'#002266',ac:'#ffcc00'},
+  {n:'YELLOW BOX',bg:'#ffff00',bg2:'#ffffa0',tx:'#000',tx2:'#333',bd:'#000',btnBg:'#000',btnTx:'#ff0',card:'#ff0',ac:'#f30'},
+  {n:'PINK ZINE',bg:'#ff69b4',bg2:'#ff1493',tx:'#000',tx2:'#330011',bd:'#000',btnBg:'#000',btnTx:'#ff69b4',card:'#ffb6c1',ac:'#f00'},
+  {n:'ORANGE',bg:'#f60',bg2:'#f40',tx:'#fff',tx2:'#ffe0cc',bd:'#000',btnBg:'#000',btnTx:'#f60',card:'#f60',ac:'#ff0'},
+  {n:'CYBER',bg:'#1a0033',bg2:'#2a0044',tx:'#c0f',tx2:'#90c',bd:'#c0f',btnBg:'#c0f',btnTx:'#1a0033',card:'#2a0044',ac:'#0ff'},
+  {n:'GRUNGE',bg:'#d4c5a9',bg2:'#c4b59a',tx:'#2c1810',tx2:'#5c3828',bd:'#2c1810',btnBg:'#2c1810',btnTx:'#d4c5a9',card:'#d4c5a9',ac:'#8b0000'},
+  {n:'ICE BLUE',bg:'#e8f4f8',bg2:'#d0e8f0',tx:'#003355',tx2:'#005577',bd:'#003355',btnBg:'#003355',btnTx:'#e8f4f8',card:'#fff',ac:'#0077cc'},
+  {n:'FOREST',bg:'#1a2e1a',bg2:'#0d1f0d',tx:'#90ee90',tx2:'#558855',bd:'#90ee90',btnBg:'#90ee90',btnTx:'#1a2e1a',card:'#0d1f0d',ac:'#0f0'},
+  {n:'ROSE GOLD',bg:'#fce4ec',bg2:'#f8bbd0',tx:'#880e4f',tx2:'#c2185b',bd:'#880e4f',btnBg:'#880e4f',btnTx:'#fce4ec',card:'#fff',ac:'#e91e63'},
+];
+
+// ═══════════════════════════════════
+// ADMIN TRIGGER: klik 3x versi + Alt+Shift+A (no public hint shown)
+// ═══════════════════════════════════
+let vc=0,vt=null;
+document.getElementById('ver-badge').addEventListener('click',function(){
+  vc++;clearTimeout(vt);
+  vt=setTimeout(()=>vc=0,2000);
+  if(vc>=3){vc=0;clearTimeout(vt);openAdmin();}
+});
+document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.key==='A')openAdmin();});
+
+// ═══════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════
+function openAdmin(){
+  document.getElementById('adm-ov').style.display='block';
+  document.body.style.overflow='hidden';
+  if(D._ok)showAdmContent();
+  else{document.getElementById('adm-login').style.display='flex';document.getElementById('adm-cnt').classList.remove('show');document.getElementById('adm-preview').style.display='none';setTimeout(()=>document.getElementById('lp').focus(),80);}
+}
+function closeAdmin(){document.getElementById('adm-ov').style.display='none';document.body.style.overflow='';}
+document.getElementById('adm-ov').addEventListener('click',e=>{if(e.target===document.getElementById('adm-ov'))closeAdmin();});
+function doLogin(){
+  const p=document.getElementById('lp').value;
+  if(p===D.password){D._ok=true;document.getElementById('lp').value='';document.getElementById('lerr').style.display='none';showAdmContent();}
+  else{document.getElementById('lerr').style.display='block';document.getElementById('lp').value='';document.getElementById('lp').focus();}
+}
+function showAdmContent(){
+  document.getElementById('adm-login').style.display='none';
+  document.getElementById('adm-cnt').classList.add('show');
+  document.getElementById('adm-preview').style.display='inline-block';
+  fillAdmin();
+}
+
+// Live preview — hides the panel so the admin sees the real page with changes applied
+function enterPreview(){document.getElementById('adm-ov').style.display='none';document.body.style.overflow='';document.getElementById('preview-back').style.display='block';}
+function exitPreview(){document.getElementById('preview-back').style.display='none';document.getElementById('adm-ov').style.display='block';document.body.style.overflow='hidden';}
+
+function fillAdmin(){
+  const p=D.profil||{};
+  el('p-name').value=p.name||'';el('p-handle').value=p.handle||'';el('p-bio').value=p.bio||'';el('p-photo').value=p.photo||'';el('p-initials').value=p.initials||'';
+  const b=D.banner||{};
+  el('b-title').value=b.title||'';el('b-tagline').value=b.tagline||'';el('b-photo').value=b.photo||'';el('b-custom-grad').value=b.customGradient||'';
+  renderGradGrid();
+  renderLinksPanel();renderProjPanel();renderPayBtnsPanel();
+  const pay=D.payment||{};
+  el('pay-sec-title').value=pay.title||'';el('pay-sec-desc').value=pay.desc||'';el('pay-sec-methods').value=pay.methods||'';
+  loadTemaInputs();renderThemeGrid();
+  const lay=D.layout||{};
+  el('l-mainw').value=lay.mainW||560;el('l-px').value=lay.px||12;el('l-banh').value=lay.banH||170;el('l-photosz').value=lay.photoSz||72;el('l-sh').value=lay.sh||3;el('l-gap').value=lay.gap||8;el('l-radius').value=lay.radius||0;
+  ['mainw','px','banh','photosz','sh','gap','radius'].forEach(k=>{
+    const inp=el('l-'+k);const lbl=el('l-'+k+'-v');
+    if(inp&&lbl){lbl.textContent=inp.value+'px';}
+  });
+  el('s-ver').value=D.version||'';el('s-footer').value=D.footer||'';el('s-admin-secret').value=D.adminSecret||'';
+  el('tog-links').checked=D.sections?.links!==false;el('tog-pay').checked=D.sections?.payment!==false;el('tog-proj').checked=D.sections?.projects!==false;
+}
+function el(id){return document.getElementById(id);}
+function tab(id,btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.apane').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');el('pane-'+id).classList.add('on');
+  // Reset scroll to top — without this, switching tabs while scrolled down in the
+  // previous tab makes the new tab look "stuck" (you're still scrolled past its content).
+  const panes=el('adm-panes');if(panes)panes.scrollTop=0;
+  if(id==='orders'){loadOrders('awaiting_confirmation');loadOrders('pending');loadOrders('paid');}
+}
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+function toast(msg){const t=el('toast');t.textContent=msg||'✓ OK';t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2000);}
+function adminHeaders(extra){const h=Object.assign({'Content-Type':'application/json'},extra||{});if(D.adminSecret)h['X-Admin-Secret']=D.adminSecret;return h;}
+
+// ═══════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════
+function renderAll(){
+  renderProfil();renderBanner();renderLinks();renderProjects();renderPaySection();renderTema();renderLayout();
+  el('ver-txt').textContent=D.version||'1.1.0';
+  el('ftr-txt').textContent=D.footer||'';
+  renderSections();
+}
+function renderProfil(){
+  const p=D.profil||{};
+  el('prof-name').textContent=p.name||'M4NZ4';el('prof-handle').textContent=p.handle||'@m4nz4';el('prof-bio').textContent=p.bio||'';
+  el('prof-init').textContent=p.initials||'M4';
+  const img=el('prof-img');
+  if(p.photo){img.src=imgSrc(p.photo);img.style.display='block';el('prof-init').style.display='none';}
+  else{img.style.display='none';el('prof-init').style.display='block';}
+}
+function renderBanner(){
+  const b=D.banner||{};
+  el('banner-h1').textContent=b.title||'M4NZ4 - PROJECT - BIOKU';
+  el('banner-sub').textContent=b.tagline||'';
+  const bg=el('banner-bg');
+  if(b.photo){bg.style.cssText=`background:url('${imgSrc(b.photo)}') center/cover no-repeat;`;}
+  else{bg.style.cssText=`background:${b.customGradient||b.gradient||GRADS[0]};`;}
+}
+function linkEl(l){
+  const a=document.createElement('a');a.href=l.url||'#';a.target='_blank';a.rel='noopener';a.className='lbtn';
+  a.style.cssText=`background-color:${l.color||'#000'};color:${l.textColor||'#fff'};grid-column:span ${l.span||12};`+(l.h?`min-height:${l.h}px;`:'')+(l.fs?`font-size:${l.fs}px;`:'');
+  const im=imgSrc(l.img);let ic=`<span class="li">${esc(l.icon||'🔗')}</span>`;
+  if(im&&l.imgMode==='thumb')ic=`<img class="lim" src="${im}" alt="">`;
+  else if(im){a.style.backgroundImage=`linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url('${im}')`;a.style.color='#fff';}
+  a.innerHTML=`${ic}<span class="lt">${esc(l.label||'Link')}</span><span class="la">→</span>`;
+  return a;
+}
+function renderLinks(){
+  const list=el('links-list');list.innerHTML='';
+  if(!D.links||!D.links.length){list.innerHTML='<div class="emp">Belum ada link. Tambah di panel admin.</div>';return;}
+  [...new Set(D.links.map(l=>l.group||''))].forEach(g=>{
+    const w=document.createElement('div');
+    if(g)w.innerHTML=`<div class="lg-h">${esc(g)}</div>`;
+    const grid=document.createElement('div');grid.className='lgrid';
+    D.links.filter(l=>(l.group||'')===g).forEach(l=>grid.appendChild(linkEl(l)));
+    w.appendChild(grid);list.appendChild(w);
+  });
+}
+function renderProjects(){
+  const grid=el('proj-grid');grid.innerHTML='';
+  if(!D.projects||!D.projects.length){grid.innerHTML='<div class="emp">Belum ada project.</div>';return;}
+  D.projects.forEach(pr=>{
+    const c=document.createElement('div');c.className='pcard';
+    const th=pr.thumb?`<img class="pthumb" src="${imgSrc(pr.thumb)}" alt="${pr.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="pthumb-ph" style="display:none;">${pr.emoji||'🚀'}</div>`:`<div class="pthumb-ph">${pr.emoji||'🚀'}</div>`;
+    c.innerHTML=`${th}<div class="pbody"><span class="ptype">${pr.type||'WEB'}</span><div class="pname">${pr.name||''}</div><div class="pdesc">${pr.desc||''}</div>${pr.url&&pr.url!=='#'?`<a class="plink" href="${pr.url}" target="_blank" rel="noopener">LIHAT →</a>`:''}</div>`;
+    grid.appendChild(c);
+  });
+}
+function renderPaySection(){
+  const pay=D.payment||{};
+  el('pay-hdr-title').textContent=pay.title||'QRIS · TemanQRIS';
+  el('pay-desc-txt').textContent=pay.desc||'';
+  const mr=el('pay-methods');mr.innerHTML='';
+  if(pay.methods){pay.methods.split(',').forEach(m=>{const s=document.createElement('span');s.className='mbadge';s.textContent=m.trim();mr.appendChild(s);});}
+  const pb=el('pay-btns');pb.innerHTML='';
+  if(!pay.payBtns||!pay.payBtns.length){pb.innerHTML='<div class="emp">Belum ada tombol bayar. Tambah di panel → PAYMENT.</div>';return;}
+  pay.payBtns.forEach(btn=>{
+    const div=document.createElement('div');div.className='pay-btn-item';div.onclick=()=>openPay(btn.id);
+    div.innerHTML=`<div class="pay-btn-left"><span class="pay-btn-emoji">${esc(btn.emoji||'💰')}</span><div class="pay-btn-info"><div class="pay-btn-title">${esc(btn.title||'Bayar')}</div><div class="pay-btn-sub">${esc(btn.desc||'')}</div></div></div><div class="pay-btn-action">BAYAR →</div>`;
+    pb.appendChild(div);
+  });
+}
+function renderSections(){
+  const s=D.sections||{};
+  el('links-sec').classList.toggle('shidden',s.links===false);
+  el('pay-sec').classList.toggle('shidden',s.payment===false);
+  el('proj-sec').classList.toggle('shidden',s.projects===false);
+}
+function renderTema(){
+  const t=D.tema||{};const r=document.documentElement;
+  if(t.bg)r.style.setProperty('--bg',t.bg);if(t.bg2)r.style.setProperty('--bg2',t.bg2);if(t.bg3)r.style.setProperty('--bg3',t.bg3||t.bg2);
+  if(t.tx)r.style.setProperty('--tx',t.tx);if(t.tx2)r.style.setProperty('--tx2',t.tx2);
+  if(t.bd){r.style.setProperty('--bd',t.bd);}
+  if(t.btnBg)r.style.setProperty('--btn-bg',t.btnBg);if(t.btnTx)r.style.setProperty('--btn-tx',t.btnTx);
+  if(t.card)r.style.setProperty('--card',t.card);if(t.ac)r.style.setProperty('--ac',t.ac);
+  const sc=t.bd||t.tx||'#000';
+  const sh=D.layout?.sh??3;
+  r.style.setProperty('--sh',`${sh}px ${sh}px 0 ${sc}`);r.style.setProperty('--sh2',`${Math.max(1,sh-1)}px ${Math.max(1,sh-1)}px 0 ${sc}`);r.style.setProperty('--sh3',`${sh+2}px ${sh+2}px 0 ${sc}`);
+}
+function renderLayout(){
+  const l=D.layout||{};const r=document.documentElement;
+  r.style.setProperty('--main-w',(l.mainW||560)+'px');
+  r.style.setProperty('--main-px',(l.px||12)+'px');
+  r.style.setProperty('--banner-h',(l.banH||170)+'px');
+  r.style.setProperty('--photo-sz',(l.photoSz||72)+'px');
+  r.style.setProperty('--gap',(l.gap??8)+'px');
+  r.style.setProperty('--radius',(l.radius??0)+'px');
+  const sh=l.sh??3;
+  const bd=D.tema?.bd||'#000';
+  r.style.setProperty('--sh',`${sh}px ${sh}px 0 ${bd}`);
+  r.style.setProperty('--sh2',`${Math.max(1,sh-1)}px ${Math.max(1,sh-1)}px 0 ${bd}`);
+  r.style.setProperty('--sh3',`${sh+2}px ${sh+2}px 0 ${bd}`);
+}
+
+// ═══════════════════════════════════
+// GRADIENT GRID
+// ═══════════════════════════════════
+function renderGradGrid(){
+  const g=el('grad-grid');if(!g)return;g.innerHTML='';
+  GRADS.forEach(gr=>{
+    const d=document.createElement('div');d.className='gsw';d.style.background=gr;
+    if(gr===D.banner.gradient)d.classList.add('on');
+    d.onclick=()=>{D.banner.gradient=gr;D.banner.customGradient='';el('b-custom-grad').value='';
+      document.querySelectorAll('.gsw').forEach(s=>s.classList.remove('on'));d.classList.add('on');renderBanner();};
+    g.appendChild(d);
+  });
+}
+
+// ═══════════════════════════════════
+// THEME GRID
+// ═══════════════════════════════════
+function renderThemeGrid(){
+  const g=el('theme-grid');if(!g)return;g.innerHTML='';
+  THEMES.forEach(th=>{
+    const d=document.createElement('div');d.className='tsw';
+    d.innerHTML=`<div class="tprev"><span style="background:${th.bg};"></span><span style="background:${th.tx};"></span><span style="background:${th.btnBg};"></span><span style="background:${th.ac};"></span></div>${th.n}`;
+    d.onclick=()=>{applyTheme(th,d);};
+    g.appendChild(d);
+  });
+}
+function applyTheme(th,el_){
+  D.tema={bg:th.bg,bg2:th.bg2||th.bg,tx:th.tx,tx2:th.tx2,bd:th.bd||th.tx,btnBg:th.btnBg,btnTx:th.btnTx,card:th.card||th.bg,ac:th.ac};
+  sd();renderTema();loadTemaInputs();
+  document.querySelectorAll('.tsw').forEach(s=>s.classList.remove('on'));if(el_)el_.classList.add('on');
+  toast(`✓ Tema "${th.n}" diterapkan!`);
+}
+function loadTemaInputs(){
+  const t=D.tema||{};
+  const m=[['c-bg','ct-bg',t.bg],['c-bg2','ct-bg2',t.bg2],['c-tx','ct-tx',t.tx],['c-tx2','ct-tx2',t.tx2],['c-bd','ct-bd',t.bd],['c-btn','ct-btn',t.btnBg],['c-btntx','ct-btntx',t.btnTx],['c-card','ct-card',t.card],['c-ac','ct-ac',t.ac]];
+  m.forEach(([pid,tid,v])=>{if(!v)return;const pe=el(pid);const te=el(tid);if(pe)pe.value=v;if(te)te.value=v;});
+}
+function pvc(variable,val){if(/^#[0-9a-fA-F]{3,8}$/.test(val))document.documentElement.style.setProperty(variable,val);}
+function syncTxt(id,v){const e=el(id);if(e)e.value=v;}
+function syncPicker(id,v){if(/^#[0-9a-fA-F]{6}$/.test(v)){const e=el(id);if(e)e.value=v;}}
+
+// ═══════════════════════════════════
+// LAYOUT PREVIEW
+// ═══════════════════════════════════
+function previewLayout(){
+  const r=document.documentElement;
+  const mw=el('l-mainw').value;const px=el('l-px').value;
+  const bh=el('l-banh').value;const psz=el('l-photosz').value;const sh=el('l-sh').value;
+  const gap=el('l-gap').value;const rad=el('l-radius').value;
+  el('l-mainw-v').textContent=mw+'px';el('l-px-v').textContent=px+'px';
+  el('l-banh-v').textContent=bh+'px';el('l-photosz-v').textContent=psz+'px';el('l-sh-v').textContent=sh+'px';
+  el('l-gap-v').textContent=gap+'px';el('l-radius-v').textContent=rad+'px';
+  r.style.setProperty('--main-w',mw+'px');r.style.setProperty('--main-px',px+'px');
+  r.style.setProperty('--banner-h',bh+'px');r.style.setProperty('--photo-sz',psz+'px');
+  r.style.setProperty('--gap',gap+'px');r.style.setProperty('--radius',rad+'px');
+  const bd=D.tema?.bd||'#000';
+  r.style.setProperty('--sh',`${sh}px ${sh}px 0 ${bd}`);r.style.setProperty('--sh2',`${Math.max(1,sh-1)}px ${Math.max(1,sh-1)}px 0 ${bd}`);r.style.setProperty('--sh3',`${+sh+2}px ${+sh+2}px 0 ${bd}`);
+}
+function saveLayout(){
+  D.layout={mainW:+el('l-mainw').value,px:+el('l-px').value,banH:+el('l-banh').value,photoSz:+el('l-photosz').value,sh:+el('l-sh').value,gap:+el('l-gap').value,radius:+el('l-radius').value};
+  sd();renderLayout();toast('✓ Layout tersimpan!');
+}
+function resetLayout(){D.layout=JSON.parse(JSON.stringify(DD.layout));sd();renderLayout();fillAdmin();toast('✓ Layout direset!');}
+
+// ═══════════════════════════════════
+// SAVE ACTIONS
+// ═══════════════════════════════════
+function saveProfil(){D.profil={name:el('p-name').value,handle:el('p-handle').value,bio:el('p-bio').value,photo:el('p-photo').value,initials:el('p-initials').value||'M4'};sd();renderProfil();toast('✓ Profil tersimpan!');}
+function saveBanner(){const cg=el('b-custom-grad').value.trim();D.banner={title:el('b-title').value,tagline:el('b-tagline').value,photo:el('b-photo').value,gradient:D.banner.gradient||GRADS[0],customGradient:cg};sd();renderBanner();toast('✓ Banner tersimpan!');}
+function saveTema(){D.tema={bg:el('c-bg').value,bg2:el('c-bg2').value,tx:el('c-tx').value,tx2:el('c-tx2').value,bd:el('c-bd').value,btnBg:el('c-btn').value,btnTx:el('c-btntx').value,card:el('c-card').value,ac:el('c-ac').value};sd();renderTema();toast('✓ Tema tersimpan!');}
+function resetTema(){D.tema=JSON.parse(JSON.stringify(DD.tema));sd();renderTema();loadTemaInputs();renderThemeGrid();toast('✓ Tema direset!');}
+function savePayConfig(){D.payment.title=el('pay-sec-title').value;D.payment.desc=el('pay-sec-desc').value;D.payment.methods=el('pay-sec-methods').value;sd();renderPaySection();toast('✓ Payment config tersimpan!');}
+function toggleSec(id,show){el(id).classList.toggle('shidden',!show);if(!D.sections)D.sections={};const k=id.replace('-sec','');D.sections[k]=show;sd();}
+function saveSettings(){
+  D.version=el('s-ver').value;D.footer=el('s-footer').value;
+  D.adminSecret=el('s-admin-secret').value||'';
+  D.sections={links:el('tog-links').checked,payment:el('tog-pay').checked,projects:el('tog-proj').checked};
+  const np=el('s-np').value,np2=el('s-np2').value,msg=el('pass-msg');
+  if(np||np2){
+    if(np!==np2){msg.textContent='❌ Password tidak cocok!';msg.style.color='var(--ac)';msg.style.display='block';return;}
+    if(np.length<4){msg.textContent='❌ Min 4 karakter!';msg.style.color='var(--ac)';msg.style.display='block';return;}
+    D.password=np;msg.textContent='✓ Password diganti!';msg.style.color='#22c55e';msg.style.display='block';
+    el('s-np').value='';el('s-np2').value='';setTimeout(()=>msg.style.display='none',2500);
+  }
+  sd();renderAll();toast('✓ Settings tersimpan!');
+}
+async function downloadSite(){
+  toast('⏳ Menyiapkan site.json (termasuk foto)...');
+  let o=JSON.parse(JSON.stringify(D));delete o.password;delete o._ok;delete o.adminSecret;
+  o=await embedImgs(o);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='site.json';a.click();
+  toast('✓ Taruh di public/site.json lalu deploy');
+}
+async function importSite(inp){
+  const f=inp.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!j||typeof j!=='object'||!j.profil)throw new Error('File bukan site.json yang valid (tidak ada "profil")');
+    const keep={password:D.password,adminSecret:D.adminSecret};
+    D={...mergeData(DD,j),...keep,_ok:true};sd();renderAll();fillAdmin();
+    toast('✓ JSON diimpor! (foto, nama, link, tema ikut)');
+  }catch(e){alert('Gagal impor: '+e.message);}
+  inp.value='';
+}
+// ── SUPABASE SYNC ──
+let _st=null,_busy=false,_again=false;
+function scheduleSync(){if(!(D._ok&&D.adminSecret))return;clearTimeout(_st);_st=setTimeout(()=>saveServer(false),1200);}
+async function upImg(v,cache){
+  if(typeof v!=='string')return v;
+  if(!(v.startsWith('data:image')||v.startsWith('idb:')))return v;
+  if(cache[v]!==undefined)return cache[v];
+  let d=v;if(v.startsWith('idb:')){const b=await idbGet(v.slice(4));if(!b){cache[v]='';return '';}d=await b2d(b);}
+  const r=await fetch('/api/upload-photo',{method:'POST',headers:adminHeaders(),body:JSON.stringify({dataUrl:d})});
+  const j=await J(r);if(!r.ok||!j.success)throw new Error(j.error||'Upload foto gagal');
+  cache[v]=j.url;return j.url;
+}
+async function walkImgs(o,cache){
+  if(typeof o==='string')return upImg(o,cache);
+  if(Array.isArray(o)){const r=[];for(const v of o)r.push(await walkImgs(v,cache));return r;}
+  if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o))r[k]=await walkImgs(o[k],cache);return r;}
+  return o;
+}
+async function saveServer(manual){
+  if(!D.adminSecret){if(manual)alert('Isi ADMIN SECRET dulu di Settings (sama dengan ADMIN_API_SECRET di .env), lalu simpan.');return;}
+  if(_busy){_again=true;return;}
+  _busy=true;if(manual)toast('☁ Menyimpan ke server...');
+  try{
+    const keep={password:D.password,adminSecret:D.adminSecret,_ok:D._ok};
+    let o=JSON.parse(JSON.stringify(D));delete o.password;delete o.adminSecret;delete o._ok;
+    o=await walkImgs(o,{});
+    const r=await fetch('/api/site',{method:'POST',headers:adminHeaders(),body:JSON.stringify({data:o})});
+    const j=await J(r);if(!r.ok||!j.success)throw new Error(j.error||('HTTP '+r.status));
+    D={...o,...keep};try{localStorage.setItem('m4nz4v2',JSON.stringify(D));}catch{}
+    renderAll();toast('☁ Tersimpan di server — semua HP ikut berubah');
+  }catch(e){toast('⚠ Gagal simpan ke server: '+e.message);if(manual)alert('Gagal simpan ke server: '+e.message);}
+  finally{_busy=false;if(_again){_again=false;scheduleSync();}}
+}
+async function loadServer(){
+  try{const r=await fetch('/api/site',{cache:'no-store'});const j=await J(r);if(r.ok&&j.success&&j.data&&j.data.profil)return j.data;}catch{}
+  return null;
+}
+async function syncServer(){
+  let j=await loadServer();
+  if(!j){try{j=await fetchSite();}catch(e){alert('Gagal ambil data dari server: '+e.message);return;}}
+  const keep={password:D.password,adminSecret:D.adminSecret};
+  D={...mergeData(DD,j),...keep,_ok:true};try{localStorage.setItem('m4nz4v2',JSON.stringify(D));}catch{}renderAll();fillAdmin();toast('✓ Disinkron dari server');
+}
+function resetAll(){localStorage.removeItem('m4nz4v2');D=JSON.parse(JSON.stringify(DD));renderAll();fillAdmin();toast('✓ Direset ke default!');}
+
+// ═══════════════════════════════════
+// LINKS CRUD
+// ═══════════════════════════════════
+let editId=null,nlImg='';
+const uid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+function showNlPrev(){const u=imgSrc(nlImg);el('nl-imgprev').innerHTML=u?`<img src="${u}" style="height:40px;border:2px solid #000;vertical-align:middle">`:'(tanpa foto)';}
+async function linkImg(inp){const f=inp.files[0];if(!f)return;nlImg=await pickImg(f,700);inp.value='';showNlPrev();toast('✓ Foto dipakai');}
+function clearNlImg(){nlImg='';showNlPrev();}
+function cancelEdit(){editId=null;nlImg='';['nl-label','nl-url','nl-icon','nl-h','nl-fs'].forEach(i=>el(i).value='');showNlPrev();el('nl-title').textContent='TAMBAH SATU LINK';el('nl-save').textContent='+ TAMBAH';el('nl-cancel').style.display='none';}
+function editLink(l){
+  editId=l.id;nlImg=l.img||'';
+  el('nl-label').value=l.label||'';el('nl-url').value=l.url||'';el('nl-group').value=l.group||'';el('nl-icon').value=l.icon||'';
+  el('nl-color').value=/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#000000';el('nl-txcolor').value=/^#[0-9a-f]{6}$/i.test(l.textColor||'')?l.textColor:'#ffffff';
+  el('nl-span').value=String(l.span||12);el('nl-h').value=l.h||'';el('nl-fs').value=l.fs||'';el('nl-imgmode').value=l.imgMode||'cover';
+  showNlPrev();el('nl-title').textContent='EDIT LINK';el('nl-save').textContent='SIMPAN PERUBAHAN';el('nl-cancel').style.display='inline-block';
+  el('nl-title').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function addLink(){
+  const label=el('nl-label').value.trim(),url=el('nl-url').value.trim();
+  if(!label||!url){alert('Label & URL wajib!');return;}
+  if(!D.links)D.links=[];
+  const o={label,url,icon:el('nl-icon').value||'🔗',color:el('nl-color').value,textColor:el('nl-txcolor').value,group:el('nl-group').value.trim(),span:+el('nl-span').value||12,h:+el('nl-h').value||0,fs:+el('nl-fs').value||0,img:nlImg,imgMode:el('nl-imgmode').value};
+  if(editId){const i=D.links.findIndex(l=>l.id===editId);if(i>=0)D.links[i]={...D.links[i],...o};}
+  else D.links.push({id:uid(),...o});
+  const wasEdit=!!editId;sd();renderLinks();renderLinksPanel();cancelEdit();toast(wasEdit?'✓ Link diperbarui!':'✓ Link ditambahkan!');
+}
+function delLink(id){if(!confirm('Hapus link ini?'))return;D.links=D.links.filter(l=>l.id!==id);sd();renderLinks();renderLinksPanel();toast('✓ Link dihapus!');}
+function moveLink(id,dir){
+  const i=D.links.findIndex(l=>l.id===id);if(i<0)return;const g=D.links[i].group||'';let j=i+dir;
+  while(j>=0&&j<D.links.length&&(D.links[j].group||'')!==g)j+=dir;
+  if(j<0||j>=D.links.length)return;[D.links[i],D.links[j]]=[D.links[j],D.links[i]];sd();renderLinks();renderLinksPanel();
+}
+function renderLinksPanel(){
+  const list=el('links-panel');if(!list)return;list.innerHTML='';
+  const groups=[...new Set((D.links||[]).map(l=>l.group||''))];
+  el('grp-list').innerHTML=groups.filter(Boolean).map(g=>`<option value="${esc(g)}">`).join('');
+  if(!D.links||!D.links.length){list.innerHTML='<div class="emp">Belum ada link.</div>';return;}
+  groups.forEach(g=>{
+    const items=D.links.filter(l=>(l.group||'')===g);
+    const h=document.createElement('div');h.className='hint';h.style.cssText='font-weight:600;margin:10px 0 6px;';h.textContent=`${g||'(tanpa grup)'} · ${items.length} link`;list.appendChild(h);
+    items.forEach(l=>{
+      const d=document.createElement('div');d.className='litem';
+      const im=imgSrc(l.img);
+      d.innerHTML=`${im?`<img class="lthumb" src="${im}" alt="">`:`<span style="font-size:18px;">${esc(l.icon||'🔗')}</span>`}<div class="litem-info"><div class="litem-name">${esc(l.label)}</div><div class="litem-url">${esc(l.url)}</div></div><span style="width:14px;height:14px;background:${esc(l.color)};border:1px solid #000;display:inline-block;"></span>`;
+      [['↑',()=>moveLink(l.id,-1),'outline'],['↓',()=>moveLink(l.id,1),'outline'],['✎',()=>editLink(l),''],['✕',()=>delLink(l.id),'red']].forEach(([t,fn,c])=>{
+        const b=document.createElement('button');b.className='bs sm mv '+c;b.textContent=t;b.onclick=fn;d.appendChild(b);
+      });
+      list.appendChild(d);
+    });
+  });
+}
+function bulkAddLinks(){
+  const raw=el('bulk-links-area').value.trim();if(!raw)return;
+  const grp=el('bulk-group').value.trim();
+  if(!D.links)D.links=[];
+  try{
+    let items;
+    if(raw.startsWith('[')){items=JSON.parse(raw);}
+    else{
+      items=raw.split('\n').filter(l=>l.trim()).map(line=>{
+        const p=line.split('|');
+        return{label:p[0]?.trim()||'Link',url:p[1]?.trim()||'#',icon:p[2]?.trim()||'🔗',color:p[3]?.trim()||'#000',textColor:p[4]?.trim()||'#fff',group:p[5]?.trim()||''};
+      });
+    }
+    let n=0;items.forEach(it=>{if(it.label&&it.url){D.links.push({span:12,...it,group:it.group||grp,id:uid()+n});n++;}});
+    sd();renderLinks();renderLinksPanel();el('bulk-links-area').value='';
+    toast(`✓ ${n} link diimport!`);
+  }catch(e){alert('Format tidak valid: '+e.message);}
+}
+
+// ═══════════════════════════════════
+// PROJECTS CRUD
+// ═══════════════════════════════════
+function addProject(){
+  const name=el('np-name').value.trim();if(!name){alert('Nama project wajib!');return;}
+  if(!D.projects)D.projects=[];
+  D.projects.push({id:Date.now(),name,type:el('np-type').value,desc:el('np-desc').value,url:el('np-url').value,thumb:el('np-thumb').value,emoji:el('np-emoji').value||'🚀'});
+  sd();renderProjects();renderProjPanel();['np-name','np-desc','np-url','np-thumb','np-emoji'].forEach(i=>el(i).value='');toast('✓ Project ditambahkan!');
+}
+function delProject(id){if(!confirm('Hapus project ini?'))return;D.projects=D.projects.filter(p=>p.id!==id);sd();renderProjects();renderProjPanel();toast('✓ Project dihapus!');}
+function renderProjPanel(){
+  const list=el('proj-panel');if(!list)return;list.innerHTML='';
+  if(!D.projects||!D.projects.length){list.innerHTML='<div class="emp">Belum ada project.</div>';return;}
+  D.projects.forEach(pr=>{
+    const d=document.createElement('div');d.className='pitem';
+    d.innerHTML=`<span style="font-size:20px;">${pr.emoji||'🚀'}</span><div class="pitem-info"><div class="pitem-name">${pr.name} <span style="font-size:9px;background:#000;color:#fff;padding:1px 5px;font-family:var(--ffm);">${pr.type||'WEB'}</span></div><div class="pitem-url">${pr.url||'–'}</div></div><button class="bs red sm" onclick="delProject(${pr.id})">✕</button>`;
+    list.appendChild(d);
+  });
+}
+
+// ═══════════════════════════════════
+// PAY BUTTONS CRUD
+// ═══════════════════════════════════
+const TLABEL={donasi:'Donasi',produk:'Produk',jasa:'Jasa',lain:'Lainnya'};
+function addPayBtn(){
+  const title=el('pb-title').value.trim();if(!title){alert('Judul tombol wajib!');return;}
+  const mn=Math.max(1,+el('pb-min').value||1),mx=Math.min(100000000,+el('pb-max').value||100000000);
+  if(mn>mx){alert('MIN tidak boleh lebih besar dari MAKS');return;}
+  if(!D.payment.payBtns)D.payment.payBtns=[];
+  D.payment.payBtns.push({id:uid(),emoji:el('pb-emoji').value||'💰',title,desc:el('pb-desc').value,amount:+el('pb-amount').value||0,type:el('pb-type').value,min:mn,max:mx});
+  sd();renderPaySection();renderPayBtnsPanel();['pb-title','pb-desc','pb-emoji','pb-amount','pb-min','pb-max'].forEach(i=>el(i).value='');toast('✓ Tombol bayar ditambahkan!');
+}
+function delPayBtn(id){if(!confirm('Hapus tombol ini?'))return;D.payment.payBtns=D.payment.payBtns.filter(b=>b.id!==id);sd();renderPaySection();renderPayBtnsPanel();toast('✓ Tombol dihapus!');}
+function renderPayBtnsPanel(){
+  const list=el('pay-btns-panel');if(!list)return;list.innerHTML='';
+  if(!D.payment.payBtns||!D.payment.payBtns.length){list.innerHTML='<div class="emp">Belum ada tombol bayar.</div>';return;}
+  D.payment.payBtns.forEach(b=>{
+    const d=document.createElement('div');d.className='litem';
+    d.innerHTML=`<span style="font-size:18px;">${esc(b.emoji||'💰')}</span><div class="litem-info"><div class="litem-name">${esc(b.title)}</div><div class="litem-url">${TLABEL[b.type]||'Lainnya'} · Rp${(b.min||1).toLocaleString('id-ID')} – Rp${(b.max||100000000).toLocaleString('id-ID')}</div></div>`;
+    const x=document.createElement('button');x.className='bs red sm mv';x.textContent='✕';x.onclick=()=>delPayBtn(b.id);d.appendChild(x);
+    list.appendChild(d);
+  });
+}
+function bulkAddPayBtns(){
+  const raw=el('bulk-paybtn-area').value.trim();if(!raw)return;
+  if(!D.payment.payBtns)D.payment.payBtns=[];
+  try{
+    const items=JSON.parse(raw);let n=0;
+    items.forEach(it=>{if(it.title){D.payment.payBtns.push({id:uid()+n++,emoji:it.emoji||'💰',title:it.title,desc:it.desc||'',amount:+it.amount||0,type:TLABEL[it.type]?it.type:'lain',min:Math.max(1,+it.min||1),max:Math.min(100000000,+it.max||100000000)});}});
+    sd();renderPaySection();renderPayBtnsPanel();el('bulk-paybtn-area').value='';toast(`✓ ${n} tombol diimport!`);
+  }catch(e){alert('JSON tidak valid: '+e.message);}
+}
+
+// ═══════════════════════════════════
+// UPLOAD PHOTO (Base64) — works entirely in the browser, no backend needed
+// ═══════════════════════════════════
+async function uploadPhotoFile(inp,targetId){
+  const f=inp.files[0];if(!f)return;
+  el(targetId).value=await pickImg(f,900);inp.value='';toast('✓ Foto diambil dari perangkat (klik SIMPAN)');
+}
+function triggerPhotoUpload(){
+  if(D._ok){openAdmin();tab('profil',document.querySelector('.atab'));}
+  else{openAdmin();}
+}
+
+function openPay(id){location.href='bayar.html?b='+encodeURIComponent(id);}
+
+// ═══════════════════════════════════
+// API USAGE / CONNECTION CHECK (admin panel)
+// ═══════════════════════════════════
+async function checkUsageStatus(){
+  const wrap=el('gw-status-wrap');wrap.innerHTML='<span class="sbadge"><span class="loader"></span> Cek...</span>';
+  try{
+    const r=await fetch('/api/usage-status');const d=await J(r);
+    if(r.ok&&d.success){
+      const u=d.usage||{};
+      const qrisInfo=d.has_qris?`✓ QRIS: ${d.merchant||'terpasang'}`:'⚠ QRIS statis belum diupload';
+      wrap.innerHTML=`<span class="sbadge"><span class="sdot ok"></span> API Key OK · ${qrisInfo}</span>`;
+    }else{wrap.innerHTML=`<span class="sbadge"><span class="sdot err"></span> ${d.error||'Error'}</span>`;}
+  }catch(e){wrap.innerHTML=`<span class="sbadge"><span class="sdot err"></span> Gagal: ${e.message}</span>`;}
+}
+async function testQRIS(){
+  const amount=parseInt(el('test-amt').value)||1;const res=el('test-qr-res');
+  if(amount<1){res.innerHTML='<div style="color:var(--ac);font-family:var(--ffm);font-size:11px;">⚠ Min Rp1</div>';return;}
+  res.innerHTML='<span class="loader"></span>';
+  try{
+    const r=await fetch('/api/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount,description:'Test Admin Panel'})});
+    const d=await J(r);
+    if(r.ok&&d.success){const l=d.payment_link;res.innerHTML=`<div style="text-align:center;border:2px solid var(--bd);padding:10px;"><img src="${l.qr_image}" style="max-width:150px;border:2px solid #000;display:block;margin:0 auto 7px;"><div style="font-family:var(--ffm);font-size:13px;font-weight:600;">Rp${l.amount.toLocaleString('id-ID')}</div><a href="https://temanqris.com${l.url}" target="_blank" style="font-family:var(--ffm);font-size:10px;color:var(--tx);">Buka Link →</a></div>`;}
+    else{res.innerHTML=`<div style="color:var(--ac);font-family:var(--ffm);font-size:11px;">❌ ${d.error||'Gagal'} ${d.code?'('+d.code+')':''}</div>`;}
+  }catch(e){res.innerHTML=`<div style="color:var(--ac);font-family:var(--ffm);font-size:11px;">❌ ${e.message}</div>`;}
+}
+
+// ═══════════════════════════════════
+// ORDERS / PESANAN (admin verification)
+// ═══════════════════════════════════
+async function loadOrders(status){
+  const targetMap={awaiting_confirmation:'orders-awaiting',pending:'orders-pending',paid:'orders-paid'};
+  const target=el(targetMap[status]);if(!target)return;
+  target.innerHTML='<span class="sbadge"><span class="loader"></span> Memuat...</span>';
+  try{
+    const r=await fetch(`/api/list-orders?status=${status}&limit=20`,{headers:adminHeaders()});
+    const d=await J(r);
+    if(!r.ok){target.innerHTML=`<div class="emp">❌ ${d.error||'Gagal memuat'}</div>`;return;}
+    const orders=d.orders||[];
+    if(!orders.length){target.innerHTML='<div class="emp">Tidak ada pesanan.</div>';return;}
+    target.innerHTML='';
+    orders.forEach(o=>{
+      const row=document.createElement('div');row.className='order-row';
+      const actionBtn=status==='awaiting_confirmation'
+        ?`<button class="bs sm" onclick="verifyOrder('${o.order_id}')">✅ TANDAI LUNAS</button>`
+        :status==='pending'
+        ?`<button class="bs sm outline" onclick="verifyOrder('${o.order_id}')">✅ Verifikasi</button>`
+        :'';
+      row.innerHTML=`<div class="order-info"><div class="order-id">${o.order_id}</div><div class="order-meta">${o.title||o.description||''} · ${new Date(o.created_at).toLocaleString('id-ID')}</div></div><div class="order-amt">Rp${(o.total_amount||o.amount||0).toLocaleString('id-ID')}</div>${actionBtn}`;
+      target.appendChild(row);
+    });
+  }catch(e){target.innerHTML=`<div class="emp">❌ ${e.message}</div>`;}
+}
+async function verifyOrder(orderId){
+  if(!confirm(`Konfirmasi: dana untuk order ${orderId} sudah benar-benar masuk ke rekening/e-wallet Anda?`))return;
+  try{
+    const r=await fetch('/api/verify-payment',{method:'POST',headers:adminHeaders(),body:JSON.stringify({orderId})});
+    const d=await J(r);
+    if(r.ok&&d.success){toast('✓ Order ditandai lunas!');loadOrders('awaiting_confirmation');loadOrders('pending');loadOrders('paid');}
+    else{alert('Gagal: '+(d.error||'unknown')+(d.code?' ('+d.code+')':''));}
+  }catch(e){alert('Error: '+e.message);}
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+document.addEventListener('DOMContentLoaded',async()=>{
+  const sv=await loadServer();
+  if(sv){const keep={password:D.password,adminSecret:D.adminSecret,_ok:D._ok};D={...mergeData(DD,sv),...keep};}
+  else if(!localStorage.getItem('m4nz4v2')){try{D=mergeData(DD,await fetchSite());}catch{}}
+  renderAll();loadImgs().then(renderAll);
+});
+</script>
+</body>
+</html>

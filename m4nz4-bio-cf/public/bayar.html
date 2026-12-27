@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembayaran QRIS</title>
+<style>
+:root{--bg:#fff;--tx:#000;--tx2:#444;--bd:#000;--btn:#000;--btx:#fff;--card:#fff;--ac:#ff3b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 28px}
+.w{max-width:440px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:600 11px ui-monospace,monospace;letter-spacing:.05em}
+.top a{color:var(--tx);border:2px solid var(--bd);padding:5px 10px;text-decoration:none}
+.card{border:3px solid var(--bd);background:var(--card);box-shadow:4px 4px 0 var(--bd);margin-bottom:12px}
+.hd{background:var(--tx);color:var(--bg);padding:9px 14px;font:600 12px ui-monospace,monospace;letter-spacing:.04em}
+.bd{padding:14px}
+label{display:block;font:600 10px ui-monospace,monospace;letter-spacing:.06em;margin:0 0 4px}
+input{width:100%;padding:10px 11px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px;font-weight:600;margin-bottom:8px;outline:none}
+button,.b{display:block;width:100%;padding:11px;background:var(--btn);color:var(--btx);border:2px solid var(--bd);font:600 12px ui-monospace,monospace;letter-spacing:.05em;cursor:pointer;text-align:center;text-decoration:none;margin-bottom:8px}
+button.o,.b.o{background:transparent;color:var(--tx)}
+button:disabled{opacity:.5}
+.opt{display:flex;align-items:center;gap:9px;border:2px solid var(--bd);padding:8px 10px;margin-bottom:6px;cursor:pointer;background:var(--bg)}
+.opt.on{background:var(--btn);color:var(--btx)}
+.opt b{font-size:13px;display:block}.opt small{font:10px ui-monospace,monospace;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{border:2px solid var(--bd);padding:4px 9px;font:600 11px ui-monospace,monospace;cursor:pointer}
+.sub{font-size:11px;color:var(--tx2);margin-bottom:10px;line-height:1.5;word-break:break-all}
+#qr{display:none;text-align:center}
+#qr img{width:100%;max-width:260px;border:3px solid var(--bd);display:block;margin:0 auto 10px;background:#fff}
+#amt{font:700 24px ui-monospace,monospace;margin-bottom:2px}
+.row{display:flex;justify-content:space-between;gap:8px;font:600 11px ui-monospace,monospace;border-top:2px dashed var(--bd);padding:7px 0;text-align:left;word-break:break-all}
+#st{border:2px solid var(--bd);padding:9px 11px;font:600 11px ui-monospace,monospace;margin:10px 0;text-align:left;line-height:1.5}
+#err{display:none;color:var(--ac);font:600 11px ui-monospace,monospace;margin-bottom:10px}
+ol{padding-left:18px;font-size:12px;line-height:1.7;color:var(--tx2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 button,.g2 .b{margin:0}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><span>🔒 RUANG PEMBAYARAN</span><a href="./">← BERANDA</a></div>
+
+  <div class="card" id="form">
+    <div class="hd">PILIH & ATUR PEMBAYARAN</div>
+    <div class="bd">
+      <div id="list"></div>
+      <label>NOMINAL (RP) <span id="range"></span></label>
+      <input type="number" id="amount" inputmode="numeric" placeholder="Isi nominal">
+      <div class="chips" id="chips"></div>
+      <label>KETERANGAN</label>
+      <input type="text" id="desc" maxlength="100">
+      <div class="sub" id="oidprev"></div>
+      <div id="err"></div>
+      <button id="go" onclick="createPay()">BUAT QRIS →</button>
+    </div>
+  </div>
+
+  <div class="card" id="qr">
+    <div class="hd">SCAN QRIS</div>
+    <div class="bd">
+      <img id="qimg" alt="QRIS">
+      <div id="amt"></div>
+      <div class="sub">Bayar <b>tepat</b> sesuai nominal di atas lewat e-wallet / m-banking apa pun.</div>
+      <div class="row"><span>JENIS</span><span id="d-type"></span></div>
+      <div class="row"><span>KETERANGAN</span><span id="d-desc"></span></div>
+      <div class="row"><span>ORDER ID</span><span id="d-oid"></span></div>
+      <div class="row"><span>BERLAKU</span><span id="d-exp">-</span></div>
+      <div id="st"></div>
+      <div class="g2">
+        <button class="o" onclick="copyAmt()">📋 SALIN NOMINAL</button>
+        <a class="b o" id="dl" download="qris.png" target="_blank" rel="noopener">⬇ SIMPAN QR</a>
+      </div>
+      <button style="margin-top:8px" id="paid" onclick="confirmPaid()">✅ SAYA SUDAH BAYAR</button>
+      <div class="g2">
+        <button class="o" onclick="poll(true)">🔄 CEK STATUS</button>
+        <button class="o" onclick="resetPay()">BUAT ULANG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card"><div class="hd">CARA BAYAR</div><div class="bd"><ol>
+    <li>Pilih jenis pembayaran, isi nominal, tekan <b>BUAT QRIS</b>.</li>
+    <li>Scan QR di e-wallet / m-banking, pastikan nominal sama persis.</li>
+    <li>Selesai transfer, tekan <b>SAYA SUDAH BAYAR</b>. Status berubah otomatis setelah admin memverifikasi.</li>
+  </ol></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEF=[{id:1,emoji:'☕',title:'Beliin Bos Kopi',desc:'Traktir segelas kopi',amount:10000,type:'donasi'},{id:2,emoji:'💰',title:'Bayar Produk',desc:'Bayar produk / jasa',amount:0,type:'produk'}];
+const TYPES={donasi:['DON','Donasi'],produk:['PRD','Produk'],jasa:['JSA','Jasa'],lain:['BYR','Pembayaran']};
+const MAXALL=100000000;
+let btns=DEF,cur=null,S=null,timer=null,cd=null;
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function J(r){const t=await r.text();try{return JSON.parse(t);}catch{return null;}}
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const typeOf=b=>TYPES[b.type]?b.type:(/kopi|donasi|donate|traktir|dukung|support/i.test(b.title||'')?'donasi':'lain');
+const range=b=>[Math.max(1,+b.min||1),Math.min(MAXALL,+b.max||MAXALL)];
+function err(m){$('err').textContent=m?'❌ '+m:'';$('err').style.display=m?'block':'none';}
+function newOid(){const b=cur,slug=(b.title||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'X';return TYPES[typeOf(b)][0]+'-'+slug+'-'+Date.now().toString(36).toUpperCase();}
+
+function pick(b){
+  cur=b;const [mn,mx]=range(b);
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.id==b.id));
+  $('amount').value=b.amount||'';$('amount').min=mn;$('amount').max=mx;
+  $('range').textContent='(Rp'+mn.toLocaleString('id-ID')+' – '+rp(mx)+')';
+  $('desc').value=b.title||'';
+  $('chips').innerHTML='';
+  [1000,5000,10000,20000,50000,100000].filter(v=>v>=mn&&v<=mx).forEach(v=>{const c=document.createElement('span');c.textContent=rp(v);c.onclick=()=>{$('amount').value=v;};$('chips').appendChild(c);});
+  $('oidprev').textContent='Order ID: '+TYPES[typeOf(b)][0]+'-'+((b.title||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'X')+'-xxxx · Jenis: '+TYPES[typeOf(b)][1];
+  err('');
+}
+async function init(){
+  let cfg=null;
+  try{const d=JSON.parse(localStorage.getItem('m4nz4v2'));if(d&&d.payment&&d.payment.payBtns)cfg=d;}catch{}
+  if(!cfg){try{const d=await J(await fetch('site.json'));if(d&&d.payment&&d.payment.payBtns)cfg=d;}catch{}}
+  if(cfg){btns=cfg.payment.payBtns;const t=cfg.tema||{},r=document.documentElement.style;
+    [['--bg',t.bg],['--tx',t.tx],['--tx2',t.tx2],['--bd',t.bd],['--btn',t.btnBg],['--btx',t.btnTx],['--card',t.card],['--ac',t.ac]].forEach(([k,v])=>v&&r.setProperty(k,v));}
+  const L=$('list');L.innerHTML='';
+  btns.forEach(b=>{const o=document.createElement('div');o.className='opt';o.dataset.id=b.id;
+    o.innerHTML='<span style="font-size:20px">'+esc(b.emoji||'💰')+'</span><div><b>'+esc(b.title)+'</b><small>'+TYPES[typeOf(b)][1]+(b.desc?' · '+esc(b.desc):'')+'</small></div>';
+    o.onclick=()=>pick(b);L.appendChild(o);});
+  const q=new URLSearchParams(location.search),id=q.get('b'),t=q.get('t');
+  pick(btns.find(b=>String(b.id)===id)||btns.find(b=>b.title===t)||btns[0]);
+  try{const s=JSON.parse(sessionStorage.getItem('pay_state'));if(s&&s.bid===cur.id&&Date.parse(s.exp)>Date.now()){S=s;show();}}catch{}
+}
+
+async function createPay(){
+  err('');const amount=parseInt($('amount').value),desc=$('desc').value||cur.title||'Pembayaran',[mn,mx]=range(cur);
+  if(!amount||amount<mn)return err('Nominal minimal '+rp(mn));
+  if(amount>mx)return err('Nominal maksimal '+rp(mx));
+  const b=$('go');b.disabled=true;b.textContent='MEMBUAT QR...';
+  try{
+    const r=await post('/api/create-payment',{amount,description:TYPES[typeOf(cur)][1]+': '+desc,orderId:newOid()});
+    const d=await J(r);
+    if(!d)return err('Backend /api tidak aktif di hosting ini (HTTP '+r.status+'). Pastikan folder api/ ada di root repo.');
+    if(!r.ok||!d.success)return err(d.error||d.message||'Gagal membuat QR');
+    const l=d.payment_link;
+    S={bid:cur.id,type:TYPES[typeOf(cur)][1],oid:d.order_id,code:d.link_code,qr:l.qr_image,total:l.totalAmount||l.amount,exp:l.expires_at,desc};
+    try{sessionStorage.setItem('pay_state',JSON.stringify(S));}catch{}
+    show();
+  }catch(e){err('Tidak bisa terhubung ke server.');}
+  finally{b.disabled=false;b.textContent='BUAT QRIS →';}
+}
+function show(){
+  $('form').style.display='none';$('qr').style.display='block';
+  $('qimg').src=S.qr;$('dl').href=S.qr;$('amt').textContent=rp(S.total);
+  $('d-type').textContent=S.type;$('d-desc').textContent=S.desc;$('d-oid').textContent=S.oid;
+  setSt('<b>Menunggu pembayaran.</b> Setelah transfer, tekan "SAYA SUDAH BAYAR".');
+  clearInterval(cd);cd=setInterval(tick,1000);tick();
+  clearInterval(timer);timer=setInterval(()=>poll(),5000);poll();
+}
+function tick(){
+  const ms=Date.parse(S.exp)-Date.now();if(isNaN(ms)){$('d-exp').textContent='-';return;}
+  if(ms<=0){$('d-exp').textContent='Kedaluwarsa';clearInterval(cd);return;}
+  const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+  $('d-exp').textContent=(h?h+' j ':'')+m+' m '+String(s).padStart(2,'0')+' d';
+}
+function setSt(h){$('st').innerHTML=h;}
+async function poll(manual){
+  if(!S)return;let o=null;
+  try{const d=await J(await fetch('/api/check-payment?orderId='+encodeURIComponent(S.oid)));o=d&&d.order;}catch{}
+  if(!o){if(manual)setSt('⚠ Belum bisa cek status.');return;}
+  if(o.status==='paid'||o.is_paid){clearInterval(timer);clearInterval(cd);$('paid').style.display='none';setSt('✅ <b>PEMBAYARAN DITERIMA!</b> Terima kasih.<br>'+esc(S.oid));$('st').style.borderColor='#22c55e';}
+  else if(o.is_expired||o.status==='expired'){clearInterval(timer);setSt('⏰ QR kedaluwarsa. Tekan "BUAT ULANG".');}
+  else if(o.status==='awaiting_confirmation')setSt('🕐 Terkirim. Menunggu admin memverifikasi dana masuk...');
+}
+async function confirmPaid(){
+  if(!S)return;setSt('Mengirim konfirmasi...');
+  try{const r=await post('/api/confirm-payment',{linkCode:S.code});const d=(await J(r))||{};
+    setSt(r.ok?'🕐 Terima kasih! Menunggu admin memverifikasi dana masuk...':'❌ '+(d.error||d.message||'Gagal mengirim konfirmasi (HTTP '+r.status+').'));
+  }catch{setSt('❌ Tidak bisa terhubung ke server.');}
+}
+function copyAmt(){navigator.clipboard&&navigator.clipboard.writeText(String(S.total)).then(()=>setSt('📋 Nominal disalin: '+rp(S.total)));}
+function resetPay(){S=null;try{sessionStorage.removeItem('pay_state');}catch{}clearInterval(timer);clearInterval(cd);$('paid').style.display='block';$('st').style.borderColor='';$('qr').style.display='none';$('form').style.display='block';err('');pick(cur);}
+init();
+</script>
+</body>
+</html>
